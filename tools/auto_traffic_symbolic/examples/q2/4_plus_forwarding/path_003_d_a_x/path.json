@@ -1,0 +1,50 @@
+{
+  "path": [
+    "d",
+    "a",
+    "x"
+  ],
+  "condition_smt": "(and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|)))",
+  "outcome": "DELIVERED",
+  "devices": [
+    {
+      "step": 1,
+      "device": "a",
+      "branch_name": "a-x",
+      "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+      "on_path": true,
+      "branch_file": "path_003_d_a_x/a/a-x_5fb8631e2454/branch.json",
+      "seed_file": "path_003_d_a_x/a/a-x_5fb8631e2454/seed.smt2",
+      "field_subspecs": "path_003_d_a_x/a/a-x_5fb8631e2454/field_level_subspecs.txt",
+      "line_subspecs": "path_003_d_a_x/a/a-x_5fb8631e2454/line_level_subspecs.txt"
+    },
+    {
+      "step": 2,
+      "device": "d",
+      "branch_name": "d-a-x",
+      "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+      "on_path": true,
+      "branch_file": "path_003_d_a_x/d/d-a-x_218d7180b8c3/branch.json",
+      "seed_file": "path_003_d_a_x/d/d-a-x_218d7180b8c3/seed.smt2",
+      "field_subspecs": "path_003_d_a_x/d/d-a-x_218d7180b8c3/field_level_subspecs.txt",
+      "line_subspecs": "path_003_d_a_x/d/d-a-x_218d7180b8c3/line_level_subspecs.txt"
+    },
+    {
+      "step": 3,
+      "device": "x",
+      "branch_name": "x",
+      "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+      "on_path": true,
+      "branch_file": "path_003_d_a_x/x/x_fe87d77b2af8/branch.json",
+      "seed_file": "path_003_d_a_x/x/x_fe87d77b2af8/seed.smt2",
+      "field_subspecs": "path_003_d_a_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+      "line_subspecs": "path_003_d_a_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+    }
+  ],
+  "all_devices": [
+    "a",
+    "d",
+    "x"
+  ],
+  "contract_scope": "forwarding-step-branches-plus-off-path-empty"
+}

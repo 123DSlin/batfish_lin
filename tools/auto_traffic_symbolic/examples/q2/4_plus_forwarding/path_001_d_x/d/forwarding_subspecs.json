@@ -1,0 +1,24 @@
+{
+  "schema_name": "forwarding-device-subspecs",
+  "schema_version": 1,
+  "device": "d",
+  "on_path": true,
+  "grouping": "configuration-owner",
+  "status": "PASS",
+  "path": [
+    "d",
+    "x"
+  ],
+  "path_guard_smt": "(and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and true |LINK-UP-d_x|)))",
+  "branch_scope": "forwarding-step-branches-plus-off-path-empty",
+  "semantics": "forwarding-step contracts take priority; append absent editable off-path true contracts only",
+  "limitation": "original whole-branch contracts; not reprojected under the path guard",
+  "edit_scope": "single field or encoded parameters within one line; other configuration fixed",
+  "missing_target_semantics": "not represented; never infer unrestricted",
+  "source_stage3_sha256": "a0c96c41e967cba16fcf529e6294e1eb2e9df206c9edac10eef860f41283d859",
+  "source_stage4_sha256": "c8cae5910e7d70143a8e022e28f1b2d5a13727874f7edaaf13d75d4a82ced588",
+  "source_branches": [],
+  "reachability_proved": false,
+  "fields": [],
+  "lines": []
+}

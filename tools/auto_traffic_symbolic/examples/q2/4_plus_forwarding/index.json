@@ -1,0 +1,139 @@
+{
+  "schema_name": "guarded-path-subspec-files",
+  "schema_version": 1,
+  "flow_id": "flow",
+  "destination": "5.5.5.5/32",
+  "source_report": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1/sources/demo1_no_d_prepend_20261203/q1/3_branch_subspecs/branch_subspecs.json",
+  "source_report_sha256": "a0c96c41e967cba16fcf529e6294e1eb2e9df206c9edac10eef860f41283d859",
+  "association_complete": true,
+  "operation": "reorganize-existing-branch-contracts-by-path",
+  "subspecs_recomputed": false,
+  "source_stage4_report": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1/sources/demo1_no_d_prepend_20261203/q1/4_final_subspecs/final_subspecs.json",
+  "source_stage4_sha256": "c8cae5910e7d70143a8e022e28f1b2d5a13727874f7edaaf13d75d4a82ced588",
+  "paths": [
+    {
+      "path_file": "path_001_d_x/path.json",
+      "path_text": "path_001_d_x/path.txt",
+      "path": [
+        "d",
+        "x"
+      ],
+      "devices": [
+        {
+          "step": 1,
+          "device": "d",
+          "branch_name": "d-x",
+          "candidate_id": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978",
+          "on_path": true,
+          "branch_file": "path_001_d_x/d/d-x_4fe722bda978/branch.json",
+          "seed_file": "path_001_d_x/d/d-x_4fe722bda978/seed.smt2",
+          "field_subspecs": "path_001_d_x/d/d-x_4fe722bda978/field_level_subspecs.txt",
+          "line_subspecs": "path_001_d_x/d/d-x_4fe722bda978/line_level_subspecs.txt"
+        },
+        {
+          "step": 2,
+          "device": "x",
+          "branch_name": "x",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "on_path": true,
+          "branch_file": "path_001_d_x/x/x_fe87d77b2af8/branch.json",
+          "seed_file": "path_001_d_x/x/x_fe87d77b2af8/seed.smt2",
+          "field_subspecs": "path_001_d_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+          "line_subspecs": "path_001_d_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+        }
+      ],
+      "forwarding_subspecs": "path_001_d_x/forwarding_subspecs.json"
+    },
+    {
+      "path_file": "path_002_d_b_x/path.json",
+      "path_text": "path_002_d_b_x/path.txt",
+      "path": [
+        "d",
+        "b",
+        "x"
+      ],
+      "devices": [
+        {
+          "step": 1,
+          "device": "b",
+          "branch_name": "b-x",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "on_path": true,
+          "branch_file": "path_002_d_b_x/b/b-x_3dcd3d6b845c/branch.json",
+          "seed_file": "path_002_d_b_x/b/b-x_3dcd3d6b845c/seed.smt2",
+          "field_subspecs": "path_002_d_b_x/b/b-x_3dcd3d6b845c/field_level_subspecs.txt",
+          "line_subspecs": "path_002_d_b_x/b/b-x_3dcd3d6b845c/line_level_subspecs.txt"
+        },
+        {
+          "step": 2,
+          "device": "d",
+          "branch_name": "d-b-x",
+          "candidate_id": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc",
+          "on_path": true,
+          "branch_file": "path_002_d_b_x/d/d-b-x_2637e9de30fc/branch.json",
+          "seed_file": "path_002_d_b_x/d/d-b-x_2637e9de30fc/seed.smt2",
+          "field_subspecs": "path_002_d_b_x/d/d-b-x_2637e9de30fc/field_level_subspecs.txt",
+          "line_subspecs": "path_002_d_b_x/d/d-b-x_2637e9de30fc/line_level_subspecs.txt"
+        },
+        {
+          "step": 3,
+          "device": "x",
+          "branch_name": "x",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "on_path": true,
+          "branch_file": "path_002_d_b_x/x/x_fe87d77b2af8/branch.json",
+          "seed_file": "path_002_d_b_x/x/x_fe87d77b2af8/seed.smt2",
+          "field_subspecs": "path_002_d_b_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+          "line_subspecs": "path_002_d_b_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+        }
+      ],
+      "forwarding_subspecs": "path_002_d_b_x/forwarding_subspecs.json"
+    },
+    {
+      "path_file": "path_003_d_a_x/path.json",
+      "path_text": "path_003_d_a_x/path.txt",
+      "path": [
+        "d",
+        "a",
+        "x"
+      ],
+      "devices": [
+        {
+          "step": 1,
+          "device": "a",
+          "branch_name": "a-x",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "on_path": true,
+          "branch_file": "path_003_d_a_x/a/a-x_5fb8631e2454/branch.json",
+          "seed_file": "path_003_d_a_x/a/a-x_5fb8631e2454/seed.smt2",
+          "field_subspecs": "path_003_d_a_x/a/a-x_5fb8631e2454/field_level_subspecs.txt",
+          "line_subspecs": "path_003_d_a_x/a/a-x_5fb8631e2454/line_level_subspecs.txt"
+        },
+        {
+          "step": 2,
+          "device": "d",
+          "branch_name": "d-a-x",
+          "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+          "on_path": true,
+          "branch_file": "path_003_d_a_x/d/d-a-x_218d7180b8c3/branch.json",
+          "seed_file": "path_003_d_a_x/d/d-a-x_218d7180b8c3/seed.smt2",
+          "field_subspecs": "path_003_d_a_x/d/d-a-x_218d7180b8c3/field_level_subspecs.txt",
+          "line_subspecs": "path_003_d_a_x/d/d-a-x_218d7180b8c3/line_level_subspecs.txt"
+        },
+        {
+          "step": 3,
+          "device": "x",
+          "branch_name": "x",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "on_path": true,
+          "branch_file": "path_003_d_a_x/x/x_fe87d77b2af8/branch.json",
+          "seed_file": "path_003_d_a_x/x/x_fe87d77b2af8/seed.smt2",
+          "field_subspecs": "path_003_d_a_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+          "line_subspecs": "path_003_d_a_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+        }
+      ],
+      "forwarding_subspecs": "path_003_d_a_x/forwarding_subspecs.json"
+    }
+  ],
+  "branch_scope": "forwarding-step-branches-plus-off-path-empty"
+}

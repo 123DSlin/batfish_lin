@@ -1,0 +1,477 @@
+{
+  "schema_name": "forwarding-device-subspecs",
+  "schema_version": 1,
+  "device": "b",
+  "on_path": true,
+  "grouping": "configuration-owner",
+  "status": "PASS",
+  "path": [
+    "d",
+    "b",
+    "x"
+  ],
+  "path_guard_smt": "(and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-b_d| |LINK-UP-b_x|)) (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)))",
+  "branch_scope": "forwarding-step-branches-plus-off-path-empty",
+  "semantics": "forwarding-step contracts take priority; append absent editable off-path true contracts only",
+  "limitation": "original whole-branch contracts; not reprojected under the path guard",
+  "edit_scope": "single field or encoded parameters within one line; other configuration fixed",
+  "missing_target_semantics": "not represented; never infer unrestricted",
+  "source_stage3_sha256": "a0c96c41e967cba16fcf529e6294e1eb2e9df206c9edac10eef860f41283d859",
+  "source_stage4_sha256": "c8cae5910e7d70143a8e022e28f1b2d5a13727874f7edaaf13d75d4a82ced588",
+  "source_branches": [
+    {
+      "router": "b",
+      "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+      "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+      "branch_name": "b-x",
+      "guard_smt": "(and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)",
+      "seed_sha256": "63bfaba0031aa861e7504e7980deb731ef0f62e66e91c94ca2f7b2cd58837cef",
+      "branch_file": "../b/b-x_3dcd3d6b845c/branch.txt",
+      "stage4_provenance_file": "../b/b-x_3dcd3d6b845c/stage4_provenance.txt"
+    }
+  ],
+  "reachability_proved": false,
+  "fields": [
+    {
+      "level": "field",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "configs": [
+        "Config_b_CommunityList_PREPEND_S__Line1__action"
+      ],
+      "original_values": {
+        "Config_b_CommunityList_PREPEND_S__Line1__action": "true"
+      },
+      "constraint": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "Config_b_CommunityList_PREPEND_S__Line1__action",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-aa1be92764ac9b6c"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-4aa79346b2f3fdb1"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-4aa79346b2f3fdb1",
+          "level": "field",
+          "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+          "formula": "Config_b_CommunityList_PREPEND_S__Line1__action",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-aa1be92764ac9b6c"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__community",
+      "configs": [
+        "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community"
+      ],
+      "original_values": {
+        "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community": "#b01"
+      },
+      "constraint": "(not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "(not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-3cf53c1330812860"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-b0f67a685498a9c9"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-b0f67a685498a9c9",
+          "level": "field",
+          "target": "Config_b_CommunityList_PREPEND_S__Line1__community",
+          "formula": "(not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-3cf53c1330812860"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_count",
+      "configs": [
+        "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost (- 1)) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0) AND (<= 1 Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-c6d0c1dd02672250",
+            "constraint-v1-0a1cc77b433e09ac",
+            "constraint-v1-cbff8d286840c637",
+            "constraint-v1-1256b72c73aca65e"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-ac70ddd6b8752a30"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-ac70ddd6b8752a30",
+          "level": "field",
+          "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_count",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-c6d0c1dd02672250",
+                "constraint-v1-0a1cc77b433e09ac",
+                "constraint-v1-cbff8d286840c637",
+                "constraint-v1-1256b72c73aca65e"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__value",
+      "configs": [
+        "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10"
+      ],
+      "original_values": {
+        "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10": "10"
+      },
+      "constraint": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-f9077aaebc480ecb",
+            "constraint-v1-0d41d5f3d8c7b8d0"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-09f323f9db740441",
+        "constraint-v1-992f29bcd9d6f7be"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-09f323f9db740441",
+          "level": "field",
+          "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__value",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-f9077aaebc480ecb",
+                "constraint-v1-0d41d5f3d8c7b8d0"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-992f29bcd9d6f7be",
+          "level": "field",
+          "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__value",
+          "formula": "(<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-f9077aaebc480ecb",
+                "constraint-v1-0d41d5f3d8c7b8d0"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    }
+  ],
+  "lines": [
+    {
+      "level": "line",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1",
+      "configs": [
+        "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community",
+        "Config_b_CommunityList_PREPEND_S__Line1__action"
+      ],
+      "original_values": {
+        "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community": "#b01",
+        "Config_b_CommunityList_PREPEND_S__Line1__action": "true"
+      },
+      "constraint": "Config_b_CommunityList_PREPEND_S__Line1__action AND (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "Config_b_CommunityList_PREPEND_S__Line1__action AND (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-9e5a654404cc8cf0",
+            "constraint-v1-d25becdd19b89123"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-1982eb6c383bbb68",
+        "constraint-v1-f4d9b180c5887363"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-1982eb6c383bbb68",
+          "level": "line",
+          "target": "Config_b_CommunityList_PREPEND_S__Line1",
+          "formula": "Config_b_CommunityList_PREPEND_S__Line1__action",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-9e5a654404cc8cf0",
+                "constraint-v1-d25becdd19b89123"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-f4d9b180c5887363",
+          "level": "line",
+          "target": "Config_b_CommunityList_PREPEND_S__Line1",
+          "formula": "(not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-9e5a654404cc8cf0",
+                "constraint-v1-d25becdd19b89123"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1",
+      "configs": [],
+      "original_values": {},
+      "constraint": "true",
+      "unrestricted": true,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        }
+      ],
+      "constraint_ids": [],
+      "constraint_provenance": [],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+      "configs": [
+        "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost (- 1)) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0) AND (<= 1 Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-5c86b9d2a39df965",
+            "constraint-v1-1e191c6a191bb5af",
+            "constraint-v1-0e6bf87fac8fbd5e",
+            "constraint-v1-5a5555e02b4d2b45"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-5b893f1286d38ce5"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-5b893f1286d38ce5",
+          "level": "line",
+          "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-5c86b9d2a39df965",
+                "constraint-v1-1e191c6a191bb5af",
+                "constraint-v1-0e6bf87fac8fbd5e",
+                "constraint-v1-5a5555e02b4d2b45"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "b",
+      "config_owner": "b",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+      "configs": [
+        "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10"
+      ],
+      "original_values": {
+        "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10": "10"
+      },
+      "constraint": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+          "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+          "branch_name": "b-x",
+          "router": "b",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-9f0c56ac6f00746d",
+            "constraint-v1-6aee2159c7a4c5c1"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-415e97ac1e11b41c",
+        "constraint-v1-fc661c97428595b7"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-415e97ac1e11b41c",
+          "level": "line",
+          "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+          "formula": "(>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-9f0c56ac6f00746d",
+                "constraint-v1-6aee2159c7a4c5c1"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-fc661c97428595b7",
+          "level": "line",
+          "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+          "formula": "(<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-a38fa6bfcff7be7b",
+              "branch_name": "b-x",
+              "source_constraint_ids": [
+                "constraint-v1-9f0c56ac6f00746d",
+                "constraint-v1-6aee2159c7a4c5c1"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    }
+  ]
+}

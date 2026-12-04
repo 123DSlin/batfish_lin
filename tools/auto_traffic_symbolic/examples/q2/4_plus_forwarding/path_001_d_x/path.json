@@ -1,0 +1,37 @@
+{
+  "path": [
+    "d",
+    "x"
+  ],
+  "condition_smt": "(and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and true |LINK-UP-d_x|)))",
+  "outcome": "DELIVERED",
+  "devices": [
+    {
+      "step": 1,
+      "device": "d",
+      "branch_name": "d-x",
+      "candidate_id": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978",
+      "on_path": true,
+      "branch_file": "path_001_d_x/d/d-x_4fe722bda978/branch.json",
+      "seed_file": "path_001_d_x/d/d-x_4fe722bda978/seed.smt2",
+      "field_subspecs": "path_001_d_x/d/d-x_4fe722bda978/field_level_subspecs.txt",
+      "line_subspecs": "path_001_d_x/d/d-x_4fe722bda978/line_level_subspecs.txt"
+    },
+    {
+      "step": 2,
+      "device": "x",
+      "branch_name": "x",
+      "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+      "on_path": true,
+      "branch_file": "path_001_d_x/x/x_fe87d77b2af8/branch.json",
+      "seed_file": "path_001_d_x/x/x_fe87d77b2af8/seed.smt2",
+      "field_subspecs": "path_001_d_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+      "line_subspecs": "path_001_d_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+    }
+  ],
+  "all_devices": [
+    "d",
+    "x"
+  ],
+  "contract_scope": "forwarding-step-branches-plus-off-path-empty"
+}

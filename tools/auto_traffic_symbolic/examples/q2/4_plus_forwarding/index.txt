@@ -1,0 +1,10 @@
+Flow: flow
+Path count: 3
+Each path folder contains path.txt/path.json and ordered device branch directories.
+Forwarding-step contracts take priority; only absent editable empty contracts from compatible off-path branches are appended.
+d -> x: path_001_d_x/path.txt
+d -> b -> x: path_002_d_b_x/path.txt
+d -> a -> x: path_003_d_a_x/path.txt
+
+Per-path summary: <path>/forwarding_subspecs.json
+Device summaries: <path>/<device>/forwarding_subspecs.json, field_level_subspecs.txt and line_level_subspecs.txt

@@ -1,0 +1,44 @@
+STAGE 4 CONTRACT PROVENANCE
+Original branch formula -> original whole-network Stage 4 intersection.
+The Stage 4 formula below is a reference, not the path-local intersection.
+
+Level: field
+Target: Config_x_RouteFilterList_TARGET__Line1__action
+Configuration owner: x
+Source branch: d-a-x
+Provenance ID: provenance-v1-9f3a19aa33fe513c
+Original branch contract:
+true
+Original Stage 4 intersection:
+Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+
+Level: field
+Target: Config_x_RouteFilterList_TARGET__Line1__prefix
+Configuration owner: x
+Source branch: d-a-x
+Provenance ID: provenance-v1-9f3a19aa33fe513c
+Original branch contract:
+(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+Original Stage 4 intersection:
+(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))))
+
+Level: line
+Target: Config_x_RouteFilterList_TARGET__Line1
+Configuration owner: x
+Source branch: d-a-x
+Provenance ID: provenance-v1-9f3a19aa33fe513c
+Original branch contract:
+(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+Original Stage 4 intersection:
+(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+
+Level: line
+Target: Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1
+Configuration owner: x
+Source branch: d-a-x
+Provenance ID: provenance-v1-9f3a19aa33fe513c
+Original branch contract:
+true
+Original Stage 4 intersection:
+true
+

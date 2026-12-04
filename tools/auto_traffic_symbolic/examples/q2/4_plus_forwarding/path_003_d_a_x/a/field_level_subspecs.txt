@@ -1,0 +1,73 @@
+Field-Level Subspecs
+====================
+
+Forwarding path: d -> a -> x
+Configuration owner: a
+Path condition (includes failure budget): (and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|)))
+Scope: forwarding-step-branches-plus-off-path-empty
+Provenance records logical sources, not necessary fault causes.
+Other configuration stays at reference values.
+
+Config Variable: Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value
+Subspecs (1):
+  1. (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)
+Branch provenance:
+  Branch: a / a-x
+  Provenance ID: provenance-v1-06295230fe1abce1
+  Candidate ID: candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454
+  Original branch guard: (and true |LINK-UP-a_x|)
+  Seed SHA256: 07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d
+  Source constraint IDs: constraint-v1-8910281419b34f2d, constraint-v1-3d35957ee011b605
+  Original branch formula: (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)
+  branch_file: ../a/a-x_5fb8631e2454/branch.txt
+  stage4_provenance_file: ../a/a-x_5fb8631e2454/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-db23ff857bc855ec
+  Formula: (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-8910281419b34f2d, constraint-v1-3d35957ee011b605
+  Constraint ID: constraint-v1-67b860e9af0733f5
+  Formula: (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-8910281419b34f2d, constraint-v1-3d35957ee011b605
+--------------------------------------------------
+
+Config Variable: Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count
+Subspecs (1):
+  1. (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)
+Branch provenance:
+  Branch: a / a-x
+  Provenance ID: provenance-v1-06295230fe1abce1
+  Candidate ID: candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454
+  Original branch guard: (and true |LINK-UP-a_x|)
+  Seed SHA256: 07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d
+  Source constraint IDs: constraint-v1-0f5055607d0a5ed9, constraint-v1-49838e722ac63cbd, constraint-v1-c52e6cee6c47f097
+  Original branch formula: (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)
+  branch_file: ../a/a-x_5fb8631e2454/branch.txt
+  stage4_provenance_file: ../a/a-x_5fb8631e2454/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-4b3d666d4c1ff2df
+  Formula: (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-0f5055607d0a5ed9, constraint-v1-49838e722ac63cbd, constraint-v1-c52e6cee6c47f097
+--------------------------------------------------
+
+Config Variable: Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value
+Subspecs (1):
+  1. (>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)
+Branch provenance:
+  Branch: a / a-x
+  Provenance ID: provenance-v1-06295230fe1abce1
+  Candidate ID: candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454
+  Original branch guard: (and true |LINK-UP-a_x|)
+  Seed SHA256: 07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d
+  Source constraint IDs: constraint-v1-5b40e77ee9471cd3, constraint-v1-89616275eb5fad00
+  Original branch formula: (>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)
+  branch_file: ../a/a-x_5fb8631e2454/branch.txt
+  stage4_provenance_file: ../a/a-x_5fb8631e2454/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-96f1ca9bddfdb20c
+  Formula: (>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-5b40e77ee9471cd3, constraint-v1-89616275eb5fad00
+  Constraint ID: constraint-v1-4bb5fd2b0a239848
+  Formula: (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-5b40e77ee9471cd3, constraint-v1-89616275eb5fad00
+--------------------------------------------------
+

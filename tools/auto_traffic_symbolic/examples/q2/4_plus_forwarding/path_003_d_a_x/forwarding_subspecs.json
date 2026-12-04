@@ -1,0 +1,924 @@
+{
+  "schema_name": "forwarding-subspecs",
+  "schema_version": 1,
+  "status": "PASS",
+  "path": [
+    "d",
+    "a",
+    "x"
+  ],
+  "path_guard_smt": "(and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|)))",
+  "outcome": "DELIVERED",
+  "branch_scope": "forwarding-step-branches-plus-off-path-empty",
+  "configuration_scope": "all owners referenced by the selected branches, including off-path owners",
+  "semantics": "forwarding-step contracts take priority; append absent editable off-path true contracts only",
+  "limitation": "original whole-branch contracts; not reprojected under the path guard",
+  "edit_scope": "single field or encoded parameters within one line; other configuration fixed",
+  "missing_target_semantics": "not represented; never infer unrestricted",
+  "subspecs_recomputed": false,
+  "reachability_proved": false,
+  "source_stage3_sha256": "a0c96c41e967cba16fcf529e6294e1eb2e9df206c9edac10eef860f41283d859",
+  "source_stage4_sha256": "c8cae5910e7d70143a8e022e28f1b2d5a13727874f7edaaf13d75d4a82ced588",
+  "branch_count": 3,
+  "source_branches": [
+    {
+      "router": "d",
+      "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+      "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+      "branch_name": "d-a-x",
+      "guard_smt": "(and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)",
+      "seed_sha256": "4ed37d58f169e42668a05f81d6bd3467a7e2cfe4e6537f34346e76dc499a0993"
+    },
+    {
+      "router": "a",
+      "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+      "provenance_id": "provenance-v1-06295230fe1abce1",
+      "branch_name": "a-x",
+      "guard_smt": "(and true |LINK-UP-a_x|)",
+      "seed_sha256": "07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d"
+    },
+    {
+      "router": "x",
+      "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+      "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+      "branch_name": "x",
+      "guard_smt": "true",
+      "seed_sha256": "120e97efea0ce68251960e17a4e3038d972a156cff5b03f0a821a6085f70646c"
+    }
+  ],
+  "fields": [
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "150"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-8910281419b34f2d",
+            "constraint-v1-3d35957ee011b605"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-db23ff857bc855ec",
+        "constraint-v1-67b860e9af0733f5"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-db23ff857bc855ec",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-8910281419b34f2d",
+                "constraint-v1-3d35957ee011b605"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-67b860e9af0733f5",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-8910281419b34f2d",
+                "constraint-v1-3d35957ee011b605"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-0f5055607d0a5ed9",
+            "constraint-v1-49838e722ac63cbd",
+            "constraint-v1-c52e6cee6c47f097"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-4b3d666d4c1ff2df"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-4b3d666d4c1ff2df",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+          "formula": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0f5055607d0a5ed9",
+                "constraint-v1-49838e722ac63cbd",
+                "constraint-v1-c52e6cee6c47f097"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "200"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-5b40e77ee9471cd3",
+            "constraint-v1-89616275eb5fad00"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-96f1ca9bddfdb20c",
+        "constraint-v1-4bb5fd2b0a239848"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-96f1ca9bddfdb20c",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-5b40e77ee9471cd3",
+                "constraint-v1-89616275eb5fad00"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-4bb5fd2b0a239848",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-5b40e77ee9471cd3",
+                "constraint-v1-89616275eb5fad00"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "x",
+      "config_owner": "x",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__action",
+      "configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action"
+      ],
+      "original_values": {
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action": "true"
+      },
+      "constraint": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "unrestricted": false,
+      "source_branch_count": 3,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-05398d64704174ba"
+          ]
+        },
+        {
+          "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+          "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+          "branch_name": "d-a-x",
+          "router": "d",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        },
+        {
+          "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "branch_name": "x",
+          "router": "x",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-bc28cfa7d26062e2"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-bc28cfa7d26062e2",
+          "level": "field",
+          "target": "Config_x_RouteFilterList_TARGET__Line1__action",
+          "formula": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-05398d64704174ba"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "x",
+      "config_owner": "x",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+      "configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+      ],
+      "original_values": {
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip": "#x05050505",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length": "32"
+      },
+      "constraint": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1)))))",
+      "unrestricted": false,
+      "source_branch_count": 3,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-c4da58dfee88cb1d",
+            "constraint-v1-67fb6eee758c51c9",
+            "constraint-v1-018940dd399ea050",
+            "constraint-v1-2993e1b0956bb085",
+            "constraint-v1-029c5066a3f0dfc1",
+            "constraint-v1-ac88bc80559b6405",
+            "constraint-v1-0c4d2b047341e2bd"
+          ]
+        },
+        {
+          "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+          "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+          "branch_name": "d-a-x",
+          "router": "d",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-67fb6eee758c51c9",
+            "constraint-v1-c4da58dfee88cb1d",
+            "constraint-v1-ac88bc80559b6405",
+            "constraint-v1-0c4d2b047341e2bd"
+          ]
+        },
+        {
+          "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "branch_name": "x",
+          "router": "x",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-67fb6eee758c51c9",
+            "constraint-v1-c4da58dfee88cb1d",
+            "constraint-v1-ac88bc80559b6405",
+            "constraint-v1-0c4d2b047341e2bd"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-98b2daf0743a2756",
+        "constraint-v1-4892517a9f5750ee",
+        "constraint-v1-1751cf27b263a939"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-98b2daf0743a2756",
+          "level": "field",
+          "target": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+              "branch_name": "d-a-x",
+              "source_constraint_ids": [
+                "constraint-v1-67fb6eee758c51c9",
+                "constraint-v1-c4da58dfee88cb1d",
+                "constraint-v1-ac88bc80559b6405",
+                "constraint-v1-0c4d2b047341e2bd"
+              ]
+            },
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-c4da58dfee88cb1d",
+                "constraint-v1-67fb6eee758c51c9",
+                "constraint-v1-018940dd399ea050",
+                "constraint-v1-2993e1b0956bb085",
+                "constraint-v1-029c5066a3f0dfc1",
+                "constraint-v1-ac88bc80559b6405",
+                "constraint-v1-0c4d2b047341e2bd"
+              ]
+            },
+            {
+              "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+              "branch_name": "x",
+              "source_constraint_ids": [
+                "constraint-v1-67fb6eee758c51c9",
+                "constraint-v1-c4da58dfee88cb1d",
+                "constraint-v1-ac88bc80559b6405",
+                "constraint-v1-0c4d2b047341e2bd"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-4892517a9f5750ee",
+          "level": "field",
+          "target": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+          "formula": "(<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-c4da58dfee88cb1d",
+                "constraint-v1-67fb6eee758c51c9",
+                "constraint-v1-018940dd399ea050",
+                "constraint-v1-2993e1b0956bb085",
+                "constraint-v1-029c5066a3f0dfc1",
+                "constraint-v1-ac88bc80559b6405",
+                "constraint-v1-0c4d2b047341e2bd"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-1751cf27b263a939",
+          "level": "field",
+          "target": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+          "formula": "(let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1)))))",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-c4da58dfee88cb1d",
+                "constraint-v1-67fb6eee758c51c9",
+                "constraint-v1-018940dd399ea050",
+                "constraint-v1-2993e1b0956bb085",
+                "constraint-v1-029c5066a3f0dfc1",
+                "constraint-v1-ac88bc80559b6405",
+                "constraint-v1-0c4d2b047341e2bd"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    }
+  ],
+  "lines": [
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "150"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-714b30a64a069868",
+            "constraint-v1-315d337c5c97dff2"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-24d1d0665796f643",
+        "constraint-v1-42c5570ad2dbe45f"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-24d1d0665796f643",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-714b30a64a069868",
+                "constraint-v1-315d337c5c97dff2"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-42c5570ad2dbe45f",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-714b30a64a069868",
+                "constraint-v1-315d337c5c97dff2"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-7bb324a9f77cdcd5",
+            "constraint-v1-f3298dea8119796f",
+            "constraint-v1-9ab182525a2ee633"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-2049bef9e3c0d576"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-2049bef9e3c0d576",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+          "formula": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-7bb324a9f77cdcd5",
+                "constraint-v1-f3298dea8119796f",
+                "constraint-v1-9ab182525a2ee633"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "200"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-170aaa5351de7680",
+            "constraint-v1-f7e093d9e05fafbd"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-11b07a9c968a9713",
+        "constraint-v1-c05f16a5d08cb277"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-11b07a9c968a9713",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-170aaa5351de7680",
+                "constraint-v1-f7e093d9e05fafbd"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-c05f16a5d08cb277",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-170aaa5351de7680",
+                "constraint-v1-f7e093d9e05fafbd"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "x",
+      "config_owner": "x",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+      ],
+      "original_values": {
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action": "true",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip": "#x05050505",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length": "32"
+      },
+      "constraint": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "unrestricted": false,
+      "source_branch_count": 3,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-0d99ab1dcf2d923a",
+            "constraint-v1-c4024d92261d739b",
+            "constraint-v1-c428f92c655dd36a",
+            "constraint-v1-ea2524d48aa28847",
+            "constraint-v1-89be4ee842fa575e",
+            "constraint-v1-d5e01f37e91c9847",
+            "constraint-v1-a25527aa31f5617a",
+            "constraint-v1-2b9e2b57ccf80fc5"
+          ]
+        },
+        {
+          "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+          "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+          "branch_name": "d-a-x",
+          "router": "d",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-c4024d92261d739b",
+            "constraint-v1-0d99ab1dcf2d923a",
+            "constraint-v1-a25527aa31f5617a",
+            "constraint-v1-2b9e2b57ccf80fc5"
+          ]
+        },
+        {
+          "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "branch_name": "x",
+          "router": "x",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-c4024d92261d739b",
+            "constraint-v1-0d99ab1dcf2d923a",
+            "constraint-v1-a25527aa31f5617a",
+            "constraint-v1-2b9e2b57ccf80fc5"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-ebb1c1d673346a49",
+        "constraint-v1-d7a3615472eaecaa",
+        "constraint-v1-62191e7168ba163a",
+        "constraint-v1-5dc55e37c9b75aca"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-ebb1c1d673346a49",
+          "level": "line",
+          "target": "Config_x_RouteFilterList_TARGET__Line1",
+          "formula": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+              "branch_name": "d-a-x",
+              "source_constraint_ids": [
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            },
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-c428f92c655dd36a",
+                "constraint-v1-ea2524d48aa28847",
+                "constraint-v1-89be4ee842fa575e",
+                "constraint-v1-d5e01f37e91c9847",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            },
+            {
+              "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+              "branch_name": "x",
+              "source_constraint_ids": [
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-d7a3615472eaecaa",
+          "level": "line",
+          "target": "Config_x_RouteFilterList_TARGET__Line1",
+          "formula": "(<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-c428f92c655dd36a",
+                "constraint-v1-ea2524d48aa28847",
+                "constraint-v1-89be4ee842fa575e",
+                "constraint-v1-d5e01f37e91c9847",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-62191e7168ba163a",
+          "level": "line",
+          "target": "Config_x_RouteFilterList_TARGET__Line1",
+          "formula": "(let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1)))))",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-c428f92c655dd36a",
+                "constraint-v1-ea2524d48aa28847",
+                "constraint-v1-89be4ee842fa575e",
+                "constraint-v1-d5e01f37e91c9847",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-5dc55e37c9b75aca",
+          "level": "line",
+          "target": "Config_x_RouteFilterList_TARGET__Line1",
+          "formula": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0d99ab1dcf2d923a",
+                "constraint-v1-c4024d92261d739b",
+                "constraint-v1-c428f92c655dd36a",
+                "constraint-v1-ea2524d48aa28847",
+                "constraint-v1-89be4ee842fa575e",
+                "constraint-v1-d5e01f37e91c9847",
+                "constraint-v1-a25527aa31f5617a",
+                "constraint-v1-2b9e2b57ccf80fc5"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "x",
+      "config_owner": "x",
+      "target": "Config_x_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1",
+      "configs": [],
+      "original_values": {},
+      "constraint": "true",
+      "unrestricted": true,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-8b744cce57c5c1b8",
+          "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+          "branch_name": "x",
+          "router": "x",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        }
+      ],
+      "constraint_ids": [],
+      "constraint_provenance": [],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "x",
+      "config_owner": "x",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "configs": [],
+      "original_values": {},
+      "constraint": "true",
+      "unrestricted": true,
+      "source_branch_count": 2,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-9f3a19aa33fe513c",
+          "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+          "branch_name": "d-a-x",
+          "router": "d",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        },
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "true",
+          "unrestricted": true,
+          "constraint_ids": []
+        }
+      ],
+      "constraint_ids": [],
+      "constraint_provenance": [],
+      "equivalence_check": "UNSAT"
+    }
+  ],
+  "supplemental_empty_counts": {
+    "fields": 0,
+    "lines": 0
+  },
+  "forwarding_branch_count": 3,
+  "device_files": [
+    {
+      "device": "a",
+      "on_path": true,
+      "subspecs": "a/forwarding_subspecs.json",
+      "fields": "a/field_level_subspecs.txt",
+      "lines": "a/line_level_subspecs.txt"
+    },
+    {
+      "device": "d",
+      "on_path": true,
+      "subspecs": "d/forwarding_subspecs.json",
+      "fields": "d/field_level_subspecs.txt",
+      "lines": "d/line_level_subspecs.txt"
+    },
+    {
+      "device": "x",
+      "on_path": true,
+      "subspecs": "x/forwarding_subspecs.json",
+      "fields": "x/field_level_subspecs.txt",
+      "lines": "x/line_level_subspecs.txt"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "original_targets_unchanged": true,
+  "paths": [
+    {
+      "path": [
+        "d",
+        "x"
+      ],
+      "appended": {
+        "fields": 0,
+        "lines": 0
+      }
+    },
+    {
+      "path": [
+        "d",
+        "b",
+        "x"
+      ],
+      "appended": {
+        "fields": 0,
+        "lines": 0
+      }
+    },
+    {
+      "path": [
+        "d",
+        "a",
+        "x"
+      ],
+      "appended": {
+        "fields": 0,
+        "lines": 0
+      }
+    }
+  ]
+}

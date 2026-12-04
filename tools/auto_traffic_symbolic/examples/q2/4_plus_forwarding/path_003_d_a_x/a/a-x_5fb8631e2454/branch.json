@@ -1,0 +1,896 @@
+{
+  "router": "a",
+  "vrf": "default",
+  "destination": "5.5.5.5/32",
+  "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+  "guard_smt": "(and true |LINK-UP-a_x|)",
+  "provenance_id": "provenance-v1-06295230fe1abce1",
+  "branch_name": "a-x",
+  "seed_file": "seeds/a/seed_a-x.smt2",
+  "seed_sha256": "07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d",
+  "fields": [
+    {
+      "config": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+      "released_configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "sort": "Int",
+      "original_value": "150",
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "derivation": "source-field-line-specialization",
+      "solver_seconds": 0.0002110414206981659,
+      "constraint_ids": [
+        "constraint-v1-8910281419b34f2d",
+        "constraint-v1-3d35957ee011b605"
+      ],
+      "projection": {
+        "method": "source-field-line-specialization",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_localPref",
+          "branch_2d5fde4687af_selected_import_localPref"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_localPref|",
+          "|0_a_OVERALL_BEST_None_localPref|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 7,
+          "command": "set local-preference 150",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+            "label": "value",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+            ],
+            "original": 150
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+        ]
+      }
+    },
+    {
+      "config": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+      "released_configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "sort": "Int",
+      "original_value": "1",
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "derivation": "source-field-line-specialization",
+      "solver_seconds": 0.00026204250752925873,
+      "constraint_ids": [
+        "constraint-v1-0f5055607d0a5ed9",
+        "constraint-v1-49838e722ac63cbd",
+        "constraint-v1-c52e6cee6c47f097"
+      ],
+      "projection": {
+        "method": "source-field-line-specialization",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_metric",
+          "branch_2d5fde4687af_selected_import_metric"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_metric|",
+          "|0_a_OVERALL_BEST_None_metric|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 8,
+          "command": "set as-path prepend 65105",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+            "label": "prepend_count",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+            ],
+            "original": 1,
+            "repeated_asn": 65105
+          }
+        ],
+        "limitations": [
+          "Only repetition count of the original ASN is encoded; ASN replacement is unsupported."
+        ],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable": "true"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+        ]
+      }
+    },
+    {
+      "config": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+      "released_configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "sort": "Int",
+      "original_value": "200",
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "derivation": "source-field-line-specialization",
+      "solver_seconds": 0.00015012547373771667,
+      "constraint_ids": [
+        "constraint-v1-5b40e77ee9471cd3",
+        "constraint-v1-89616275eb5fad00"
+      ],
+      "projection": {
+        "method": "source-field-line-specialization",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_localPref",
+          "branch_2d5fde4687af_selected_import_localPref"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_localPref|",
+          "|0_a_OVERALL_BEST_None_localPref|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 4,
+          "command": "set local-preference 200",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+            "label": "value",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+            ],
+            "original": 200
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+        ]
+      }
+    },
+    {
+      "config": "Config_x_RouteFilterList_TARGET__Line1__action",
+      "released_configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action"
+      ],
+      "sort": "Bool",
+      "original_value": "true",
+      "constraint": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "unrestricted": false,
+      "derivation": "source-field-line-specialization",
+      "solver_seconds": 0.020925333723425865,
+      "constraint_ids": [
+        "constraint-v1-05398d64704174ba"
+      ],
+      "projection": {
+        "method": "source-field-line-specialization",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [],
+        "dependent_route_attribute_symbols": [],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/X.cfg",
+          "line": 3,
+          "command": "ip prefix-list TARGET seq 5 permit 5.5.5.5/32",
+          "sha256": "3e0654046ee41f2dc3bef66a2d2ed35705a3d0d93cdbe7a7a130a539b127ff6d"
+        },
+        "source_fields": [
+          {
+            "id": "Config_x_RouteFilterList_TARGET__Line1__action",
+            "label": "action",
+            "symbols": [
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action"
+            ],
+            "original": "permit"
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable": "true",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask": "(bvshl #xffffffff ((_ int2bv 32) (- 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_x_RouteFilterList_TARGET__Line1",
+        "released_configs": [
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action"
+        ]
+      }
+    },
+    {
+      "config": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+      "released_configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+      ],
+      "sort": "(_ BitVec 32)",
+      "original_value": "#x05050505",
+      "constraint": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+      "unrestricted": false,
+      "derivation": "source-field-line-specialization",
+      "solver_seconds": 0.018680999986827374,
+      "constraint_ids": [
+        "constraint-v1-c4da58dfee88cb1d",
+        "constraint-v1-67fb6eee758c51c9",
+        "constraint-v1-018940dd399ea050",
+        "constraint-v1-2993e1b0956bb085",
+        "constraint-v1-029c5066a3f0dfc1",
+        "constraint-v1-ac88bc80559b6405",
+        "constraint-v1-0c4d2b047341e2bd"
+      ],
+      "projection": {
+        "method": "source-field-line-specialization",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [],
+        "dependent_route_attribute_symbols": [],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/X.cfg",
+          "line": 3,
+          "command": "ip prefix-list TARGET seq 5 permit 5.5.5.5/32",
+          "sha256": "3e0654046ee41f2dc3bef66a2d2ed35705a3d0d93cdbe7a7a130a539b127ff6d"
+        },
+        "source_fields": [
+          {
+            "id": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+            "label": "prefix",
+            "symbols": [
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+            ],
+            "original": "5.5.5.5/32",
+            "kind": "IPv4-CIDR"
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable": "true",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask": "(bvshl #xffffffff ((_ int2bv 32) (- 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_x_RouteFilterList_TARGET__Line1",
+        "released_configs": [
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "derivation": "source-command-line-pullback",
+      "solver_seconds": 0.013916416093707085,
+      "constraint_ids": [
+        "constraint-v1-714b30a64a069868",
+        "constraint-v1-315d337c5c97dff2"
+      ],
+      "projection": {
+        "method": "source-command-line-pullback",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_localPref",
+          "branch_2d5fde4687af_selected_import_localPref"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_localPref|",
+          "|0_a_OVERALL_BEST_None_localPref|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 7,
+          "command": "set local-preference 150",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+            "label": "value",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+            ],
+            "original": 150
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+        ]
+      }
+    },
+    {
+      "line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "derivation": "source-command-line-pullback",
+      "solver_seconds": 0.01336295809596777,
+      "constraint_ids": [
+        "constraint-v1-7bb324a9f77cdcd5",
+        "constraint-v1-f3298dea8119796f",
+        "constraint-v1-9ab182525a2ee633"
+      ],
+      "projection": {
+        "method": "source-command-line-pullback",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_metric",
+          "branch_2d5fde4687af_selected_import_metric"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_metric|",
+          "|0_a_OVERALL_BEST_None_metric|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 8,
+          "command": "set as-path prepend 65105",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+            "label": "prepend_count",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+            ],
+            "original": 1,
+            "repeated_asn": 65105
+          }
+        ],
+        "limitations": [
+          "Only repetition count of the original ASN is encoded; ASN replacement is unsupported."
+        ],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable": "true"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+        ]
+      }
+    },
+    {
+      "line_group": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "derivation": "source-command-line-pullback",
+      "solver_seconds": 0.01544308289885521,
+      "constraint_ids": [
+        "constraint-v1-170aaa5351de7680",
+        "constraint-v1-f7e093d9e05fafbd"
+      ],
+      "projection": {
+        "method": "source-command-line-pullback",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [
+          "branch_2d5fde4687af_current_best_localPref",
+          "branch_2d5fde4687af_selected_import_localPref"
+        ],
+        "dependent_route_attribute_symbols": [
+          "|0_a_BGP_IMPORT_GigabitEthernet0/1_localPref|",
+          "|0_a_OVERALL_BEST_None_localPref|"
+        ],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/A.cfg",
+          "line": 4,
+          "command": "set local-preference 200",
+          "sha256": "d6ef5127676e840e8a3f70d18867174b566842fb0df49f4a148193376a900e3f"
+        },
+        "source_fields": [
+          {
+            "id": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+            "label": "value",
+            "symbols": [
+              "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+            ],
+            "original": 200
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+        "released_configs": [
+          "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+        ]
+      }
+    },
+    {
+      "line_group": "Config_x_RouteFilterList_TARGET__Line1",
+      "configs": [
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+        "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+      ],
+      "constraint": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+      "unrestricted": false,
+      "derivation": "source-command-line-pullback",
+      "solver_seconds": 0.018799500539898872,
+      "constraint_ids": [
+        "constraint-v1-0d99ab1dcf2d923a",
+        "constraint-v1-c4024d92261d739b",
+        "constraint-v1-c428f92c655dd36a",
+        "constraint-v1-ea2524d48aa28847",
+        "constraint-v1-89be4ee842fa575e",
+        "constraint-v1-d5e01f37e91c9847",
+        "constraint-v1-a25527aa31f5617a",
+        "constraint-v1-2b9e2b57ccf80fc5"
+      ],
+      "projection": {
+        "method": "source-command-line-pullback",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [],
+        "dependent_route_attribute_symbols": [],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/X.cfg",
+          "line": 3,
+          "command": "ip prefix-list TARGET seq 5 permit 5.5.5.5/32",
+          "sha256": "3e0654046ee41f2dc3bef66a2d2ed35705a3d0d93cdbe7a7a130a539b127ff6d"
+        },
+        "source_fields": [
+          {
+            "id": "Config_x_RouteFilterList_TARGET__Line1__action",
+            "label": "action",
+            "symbols": [
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action"
+            ],
+            "original": "permit"
+          },
+          {
+            "id": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+            "label": "prefix",
+            "symbols": [
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+              "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+            ],
+            "original": "5.5.5.5/32",
+            "kind": "IPv4-CIDR"
+          }
+        ],
+        "limitations": [],
+        "compilation": {
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable": "true",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask": "(bvshl #xffffffff ((_ int2bv 32) (- 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_x_RouteFilterList_TARGET__Line1",
+        "released_configs": [
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+          "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length"
+        ]
+      }
+    },
+    {
+      "line_group": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "configs": [],
+      "constraint": "true",
+      "unrestricted": true,
+      "derivation": "source-command-line-pullback",
+      "solver_seconds": 0.00031800009310245514,
+      "constraint_ids": [],
+      "projection": {
+        "method": "source-command-line-pullback",
+        "semantics": "forall-branch-scenarios-exists-device-state",
+        "universal_variables": [
+          "|LINK-UP-a_d|",
+          "|LINK-UP-a_s|",
+          "|LINK-UP-a_x|",
+          "|LINK-UP-b_d|",
+          "|LINK-UP-b_s|",
+          "|LINK-UP-b_x|",
+          "|LINK-UP-d_x|",
+          "|0_dst-ip|"
+        ],
+        "existential_variable_count": 90,
+        "destination_quantified": true,
+        "failure_enumeration": false,
+        "equivalence_check": "not-run",
+        "residual_symbols": [],
+        "released_route_attribute_bindings": [],
+        "dependent_route_attribute_symbols": [],
+        "granularity": "source-commands",
+        "source": {
+          "file": "/private/tmp/demo-no-d-prepend.kroc1u/snapshot/configs/X.cfg",
+          "line": 6,
+          "command": "match ip address prefix-list TARGET",
+          "sha256": "3e0654046ee41f2dc3bef66a2d2ed35705a3d0d93cdbe7a7a130a539b127ff6d"
+        },
+        "source_fields": [],
+        "limitations": [
+          "Referenced list name is not symbolic in this export; this command has no encoded editable argument."
+        ],
+        "compilation": {
+          "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable": "true"
+        },
+        "source_equivalence_check": "UNSAT",
+        "source_line_group": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+        "released_configs": []
+      }
+    }
+  ],
+  "selection": {
+    "protocol": "BGP",
+    "prefix": "5.5.5.5/32",
+    "selected_peer": "x",
+    "forwarding_action": "FORWARD",
+    "next_hop_device": "x",
+    "outgoing_interface": "GigabitEthernet0/1",
+    "reference_route_attributes": {
+      "class": "org.batfish.datamodel.Bgpv4Route",
+      "administrativeCost": 20,
+      "asPath": [
+        {
+          "asns": [
+            65104
+          ],
+          "confederation": false
+        }
+      ],
+      "clusterList": [],
+      "communities": [],
+      "localPreference": 200,
+      "metric": 0,
+      "network": "5.5.5.5/32",
+      "nextHopInterface": "dynamic",
+      "nextHopIp": "10.1.4.2",
+      "originType": "incomplete",
+      "originatorIp": "192.0.2.5",
+      "protocol": "bgp",
+      "receivedFromIp": "10.1.4.2",
+      "receivedFromRouteReflectorClient": false,
+      "srcProtocol": "bgp",
+      "tag": -1,
+      "weight": 0
+    },
+    "route_contributions": [
+      {
+        "availabilityGuard": {
+          "ast": {
+            "children": [
+              {
+                "operator": "TRUE"
+              },
+              {
+                "operator": "VARIABLE",
+                "variableId": "a_x"
+              }
+            ],
+            "operator": "AND"
+          },
+          "raw": "a_x",
+          "satisfiable": true,
+          "simplified": "a_x"
+        },
+        "id": {
+          "messageId": "protocol-to-main-6",
+          "receiver": "a",
+          "sender": "a"
+        },
+        "provenance": {
+          "currentRouter": "a",
+          "originRouter": "x",
+          "parentMessageId": "redist:7:default:7:default:28:~BGP_REDISTRIBUTION~default~:CONNECTED:BGP:main-source-29:generation:0",
+          "previousRouter": "x",
+          "routerPath": [
+            "x",
+            "a"
+          ]
+        },
+        "selectionGuard": {
+          "ast": {
+            "children": [
+              {
+                "operator": "TRUE"
+              },
+              {
+                "operator": "VARIABLE",
+                "variableId": "a_x"
+              }
+            ],
+            "operator": "AND"
+          },
+          "raw": "a_x",
+          "satisfiable": true,
+          "simplified": "a_x"
+        }
+      }
+    ],
+    "attribute_semantics": "reference snapshot; not all attributes are pinned by each projection",
+    "provenance_semantics": "route propagation provenance is not the data forwarding path"
+  },
+  "path_context_guard_smt": "(and (and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|))) (and true |LINK-UP-a_x|))",
+  "stage4_provenance": [
+    {
+      "level": "field",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+      "config_owner": "a",
+      "final_constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 100) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "field",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+      "config_owner": "a",
+      "final_constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "field",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+      "config_owner": "a",
+      "final_constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "field",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__action",
+      "config_owner": "x",
+      "final_constraint": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "source_formula": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "field",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__prefix",
+      "config_owner": "x",
+      "final_constraint": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))))",
+      "source_formula": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "line",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "config_owner": "a",
+      "final_constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 100) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "line",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "config_owner": "a",
+      "final_constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "line",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "config_owner": "a",
+      "final_constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "source_formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "line",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "config_owner": "x",
+      "final_constraint": "(<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "source_formula": "(>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    },
+    {
+      "level": "line",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "config_owner": "x",
+      "final_constraint": "true",
+      "source_formula": "true",
+      "source_branch_name": "a-x",
+      "source_provenance_id": "provenance-v1-06295230fe1abce1"
+    }
+  ]
+}

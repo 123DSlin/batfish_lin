@@ -1,0 +1,13 @@
+Line-Level Subspecs
+==================
+
+Line Group: Config_x_RouteFilterList_TARGET__Line1
+Subspecs (1):
+  1. (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+--------------------------------------------------
+
+Line Group: Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1
+Subspecs (1):
+  1. empty
+--------------------------------------------------
+

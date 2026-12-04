@@ -1,0 +1,89 @@
+Field-Level Subspecs
+====================
+
+Forwarding path: d -> b -> x
+Configuration owner: b
+Path condition (includes failure budget): (and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-b_d| |LINK-UP-b_x|)) (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)))
+Scope: forwarding-step-branches-plus-off-path-empty
+Provenance records logical sources, not necessary fault causes.
+Other configuration stays at reference values.
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__action
+Subspecs (1):
+  1. Config_b_CommunityList_PREPEND_S__Line1__action
+Branch provenance:
+  Branch: b / b-x
+  Provenance ID: provenance-v1-a38fa6bfcff7be7b
+  Candidate ID: candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c
+  Original branch guard: (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)
+  Seed SHA256: 63bfaba0031aa861e7504e7980deb731ef0f62e66e91c94ca2f7b2cd58837cef
+  Source constraint IDs: constraint-v1-aa1be92764ac9b6c
+  Original branch formula: Config_b_CommunityList_PREPEND_S__Line1__action
+  branch_file: ../b/b-x_3dcd3d6b845c/branch.txt
+  stage4_provenance_file: ../b/b-x_3dcd3d6b845c/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-4aa79346b2f3fdb1
+  Formula: Config_b_CommunityList_PREPEND_S__Line1__action
+  From branch: b-x / provenance-v1-a38fa6bfcff7be7b / source constraints: constraint-v1-aa1be92764ac9b6c
+--------------------------------------------------
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__community
+Subspecs (1):
+  1. (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))
+Branch provenance:
+  Branch: b / b-x
+  Provenance ID: provenance-v1-a38fa6bfcff7be7b
+  Candidate ID: candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c
+  Original branch guard: (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)
+  Seed SHA256: 63bfaba0031aa861e7504e7980deb731ef0f62e66e91c94ca2f7b2cd58837cef
+  Source constraint IDs: constraint-v1-3cf53c1330812860
+  Original branch formula: (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))
+  branch_file: ../b/b-x_3dcd3d6b845c/branch.txt
+  stage4_provenance_file: ../b/b-x_3dcd3d6b845c/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-b0f67a685498a9c9
+  Formula: (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))
+  From branch: b-x / provenance-v1-a38fa6bfcff7be7b / source constraints: constraint-v1-3cf53c1330812860
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_count
+Subspecs (1):
+  1. (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)
+Branch provenance:
+  Branch: b / b-x
+  Provenance ID: provenance-v1-a38fa6bfcff7be7b
+  Candidate ID: candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c
+  Original branch guard: (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)
+  Seed SHA256: 63bfaba0031aa861e7504e7980deb731ef0f62e66e91c94ca2f7b2cd58837cef
+  Source constraint IDs: constraint-v1-c6d0c1dd02672250, constraint-v1-0a1cc77b433e09ac, constraint-v1-cbff8d286840c637, constraint-v1-1256b72c73aca65e
+  Original branch formula: (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost (- 1)) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0) AND (<= 1 Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost)
+  branch_file: ../b/b-x_3dcd3d6b845c/branch.txt
+  stage4_provenance_file: ../b/b-x_3dcd3d6b845c/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-ac70ddd6b8752a30
+  Formula: (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)
+  From branch: b-x / provenance-v1-a38fa6bfcff7be7b / source constraints: constraint-v1-c6d0c1dd02672250, constraint-v1-0a1cc77b433e09ac, constraint-v1-cbff8d286840c637, constraint-v1-1256b72c73aca65e
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_X__Seq10__Line1__value
+Subspecs (1):
+  1. (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)
+Branch provenance:
+  Branch: b / b-x
+  Provenance ID: provenance-v1-a38fa6bfcff7be7b
+  Candidate ID: candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c
+  Original branch guard: (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)
+  Seed SHA256: 63bfaba0031aa861e7504e7980deb731ef0f62e66e91c94ca2f7b2cd58837cef
+  Source constraint IDs: constraint-v1-f9077aaebc480ecb, constraint-v1-0d41d5f3d8c7b8d0
+  Original branch formula: (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)
+  branch_file: ../b/b-x_3dcd3d6b845c/branch.txt
+  stage4_provenance_file: ../b/b-x_3dcd3d6b845c/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-09f323f9db740441
+  Formula: (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0)
+  From branch: b-x / provenance-v1-a38fa6bfcff7be7b / source constraints: constraint-v1-f9077aaebc480ecb, constraint-v1-0d41d5f3d8c7b8d0
+  Constraint ID: constraint-v1-992f29bcd9d6f7be
+  Formula: (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)
+  From branch: b-x / provenance-v1-a38fa6bfcff7be7b / source constraints: constraint-v1-f9077aaebc480ecb, constraint-v1-0d41d5f3d8c7b8d0
+--------------------------------------------------
+

@@ -1,0 +1,6 @@
+{
+  "device": "b",
+  "on_path": true,
+  "branch_count": 1,
+  "uncovered_guard_smt": null
+}

@@ -1,0 +1,92 @@
+Field-Level Subspecs
+====================
+
+Forwarding path: d -> a -> x
+Configuration owner: x
+Path condition (includes failure budget): (and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|)))
+Scope: forwarding-step-branches-plus-off-path-empty
+Provenance records logical sources, not necessary fault causes.
+Other configuration stays at reference values.
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__action
+Subspecs (1):
+  1. Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+Branch provenance:
+  Branch: a / a-x
+  Provenance ID: provenance-v1-06295230fe1abce1
+  Candidate ID: candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454
+  Original branch guard: (and true |LINK-UP-a_x|)
+  Seed SHA256: 07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d
+  Source constraint IDs: constraint-v1-05398d64704174ba
+  Original branch formula: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+  branch_file: ../a/a-x_5fb8631e2454/branch.txt
+  stage4_provenance_file: ../a/a-x_5fb8631e2454/stage4_provenance.txt
+  Branch: d / d-a-x
+  Provenance ID: provenance-v1-9f3a19aa33fe513c
+  Candidate ID: candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3
+  Original branch guard: (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)
+  Seed SHA256: 4ed37d58f169e42668a05f81d6bd3467a7e2cfe4e6537f34346e76dc499a0993
+  Source constraint IDs: (none)
+  Original branch formula: true
+  branch_file: ../d/d-a-x_218d7180b8c3/branch.txt
+  stage4_provenance_file: ../d/d-a-x_218d7180b8c3/stage4_provenance.txt
+  Branch: x / x
+  Provenance ID: provenance-v1-8b744cce57c5c1b8
+  Candidate ID: candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8
+  Original branch guard: true
+  Seed SHA256: 120e97efea0ce68251960e17a4e3038d972a156cff5b03f0a821a6085f70646c
+  Source constraint IDs: (none)
+  Original branch formula: true
+  branch_file: ../x/x_fe87d77b2af8/branch.txt
+  stage4_provenance_file: ../x/x_fe87d77b2af8/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-bc28cfa7d26062e2
+  Formula: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-05398d64704174ba
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__prefix
+Subspecs (1):
+  1. (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1)))))
+Branch provenance:
+  Branch: a / a-x
+  Provenance ID: provenance-v1-06295230fe1abce1
+  Candidate ID: candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454
+  Original branch guard: (and true |LINK-UP-a_x|)
+  Seed SHA256: 07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d
+  Source constraint IDs: constraint-v1-c4da58dfee88cb1d, constraint-v1-67fb6eee758c51c9, constraint-v1-018940dd399ea050, constraint-v1-2993e1b0956bb085, constraint-v1-029c5066a3f0dfc1, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  Original branch formula: (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (concat #b00000 ((_ extract 26 26) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 24 24) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 18 18) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 16 16) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 10 10) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 8 8) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b00000 ((_ extract 2 2) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))) #b0 ((_ extract 0 0) (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))))) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+  branch_file: ../a/a-x_5fb8631e2454/branch.txt
+  stage4_provenance_file: ../a/a-x_5fb8631e2454/stage4_provenance.txt
+  Branch: d / d-a-x
+  Provenance ID: provenance-v1-9f3a19aa33fe513c
+  Candidate ID: candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3
+  Original branch guard: (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)
+  Seed SHA256: 4ed37d58f169e42668a05f81d6bd3467a7e2cfe4e6537f34346e76dc499a0993
+  Source constraint IDs: constraint-v1-67fb6eee758c51c9, constraint-v1-c4da58dfee88cb1d, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  Original branch formula: (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+  branch_file: ../d/d-a-x_218d7180b8c3/branch.txt
+  stage4_provenance_file: ../d/d-a-x_218d7180b8c3/stage4_provenance.txt
+  Branch: x / x
+  Provenance ID: provenance-v1-8b744cce57c5c1b8
+  Candidate ID: candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8
+  Original branch guard: true
+  Seed SHA256: 120e97efea0ce68251960e17a4e3038d972a156cff5b03f0a821a6085f70646c
+  Source constraint IDs: constraint-v1-67fb6eee758c51c9, constraint-v1-c4da58dfee88cb1d, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  Original branch formula: (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) AND (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= 0 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length) AND (= (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot (bvshl #xffffffff ((_ int_to_bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length))))))) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip)
+  branch_file: ../x/x_fe87d77b2af8/branch.txt
+  stage4_provenance_file: ../x/x_fe87d77b2af8/stage4_provenance.txt
+Constraint provenance:
+  Constraint ID: constraint-v1-98b2daf0743a2756
+  Formula: (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32)
+  From branch: d-a-x / provenance-v1-9f3a19aa33fe513c / source constraints: constraint-v1-67fb6eee758c51c9, constraint-v1-c4da58dfee88cb1d, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-c4da58dfee88cb1d, constraint-v1-67fb6eee758c51c9, constraint-v1-018940dd399ea050, constraint-v1-2993e1b0956bb085, constraint-v1-029c5066a3f0dfc1, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  From branch: x / provenance-v1-8b744cce57c5c1b8 / source constraints: constraint-v1-67fb6eee758c51c9, constraint-v1-c4da58dfee88cb1d, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  Constraint ID: constraint-v1-4892517a9f5750ee
+  Formula: (<= 32 Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-c4da58dfee88cb1d, constraint-v1-67fb6eee758c51c9, constraint-v1-018940dd399ea050, constraint-v1-2993e1b0956bb085, constraint-v1-029c5066a3f0dfc1, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+  Constraint ID: constraint-v1-1751cf27b263a939
+  Formula: (let ((a!1 (bvshl #xffffffff ((_ int2bv 32) (+ 32 (* (- 1) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length)))))) (= (concat #b00000 ((_ extract 26 26) a!1) #b0 ((_ extract 24 24) a!1) #b00000 ((_ extract 18 18) a!1) #b0 ((_ extract 16 16) a!1) #b00000 ((_ extract 10 10) a!1) #b0 ((_ extract 8 8) a!1) #b00000 ((_ extract 2 2) a!1) #b0 ((_ extract 0 0) a!1)) (bvnot (bvor (bvnot Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip) (bvnot a!1)))))
+  From branch: a-x / provenance-v1-06295230fe1abce1 / source constraints: constraint-v1-c4da58dfee88cb1d, constraint-v1-67fb6eee758c51c9, constraint-v1-018940dd399ea050, constraint-v1-2993e1b0956bb085, constraint-v1-029c5066a3f0dfc1, constraint-v1-ac88bc80559b6405, constraint-v1-0c4d2b047341e2bd
+--------------------------------------------------
+

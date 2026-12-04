@@ -1,0 +1,10 @@
+Device: x
+Branch: x
+Candidate ID: candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8
+Guard (SMT): true
+Path context (SMT): (and (and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|))))
+Seed: seeds/x/seed_x.smt2
+Seed SHA-256: 120e97efea0ce68251960e17a4e3038d972a156cff5b03f0a821a6085f70646c
+Field targets: 2
+Line targets: 2
+Config owners are identified by each Config_<owner>_* target.

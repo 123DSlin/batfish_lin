@@ -1,0 +1,416 @@
+{
+  "schema_name": "forwarding-device-subspecs",
+  "schema_version": 1,
+  "device": "a",
+  "on_path": true,
+  "grouping": "configuration-owner",
+  "status": "PASS",
+  "path": [
+    "d",
+    "a",
+    "x"
+  ],
+  "path_guard_smt": "(and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x|)) (and true |LINK-UP-a_x|)))",
+  "branch_scope": "forwarding-step-branches-plus-off-path-empty",
+  "semantics": "forwarding-step contracts take priority; append absent editable off-path true contracts only",
+  "limitation": "original whole-branch contracts; not reprojected under the path guard",
+  "edit_scope": "single field or encoded parameters within one line; other configuration fixed",
+  "missing_target_semantics": "not represented; never infer unrestricted",
+  "source_stage3_sha256": "a0c96c41e967cba16fcf529e6294e1eb2e9df206c9edac10eef860f41283d859",
+  "source_stage4_sha256": "c8cae5910e7d70143a8e022e28f1b2d5a13727874f7edaaf13d75d4a82ced588",
+  "source_branches": [
+    {
+      "router": "a",
+      "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+      "provenance_id": "provenance-v1-06295230fe1abce1",
+      "branch_name": "a-x",
+      "guard_smt": "(and true |LINK-UP-a_x|)",
+      "seed_sha256": "07b178e415e6db5a13c48bbe4bc14c8800fc456f5fa1c21a311e5919bca9c87d",
+      "branch_file": "../a/a-x_5fb8631e2454/branch.txt",
+      "stage4_provenance_file": "../a/a-x_5fb8631e2454/stage4_provenance.txt"
+    }
+  ],
+  "reachability_proved": false,
+  "fields": [
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "150"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-8910281419b34f2d",
+            "constraint-v1-3d35957ee011b605"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-db23ff857bc855ec",
+        "constraint-v1-67b860e9af0733f5"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-db23ff857bc855ec",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-8910281419b34f2d",
+                "constraint-v1-3d35957ee011b605"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-67b860e9af0733f5",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__value",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-8910281419b34f2d",
+                "constraint-v1-3d35957ee011b605"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-0f5055607d0a5ed9",
+            "constraint-v1-49838e722ac63cbd",
+            "constraint-v1-c52e6cee6c47f097"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-4b3d666d4c1ff2df"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-4b3d666d4c1ff2df",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_count",
+          "formula": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-0f5055607d0a5ed9",
+                "constraint-v1-49838e722ac63cbd",
+                "constraint-v1-c52e6cee6c47f097"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "field",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "200"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-5b40e77ee9471cd3",
+            "constraint-v1-89616275eb5fad00"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-96f1ca9bddfdb20c",
+        "constraint-v1-4bb5fd2b0a239848"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-96f1ca9bddfdb20c",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-5b40e77ee9471cd3",
+                "constraint-v1-89616275eb5fad00"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-4bb5fd2b0a239848",
+          "level": "field",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__value",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-5b40e77ee9471cd3",
+                "constraint-v1-89616275eb5fad00"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    }
+  ],
+  "lines": [
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150": "150"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-714b30a64a069868",
+            "constraint-v1-315d337c5c97dff2"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-24d1d0665796f643",
+        "constraint-v1-42c5570ad2dbe45f"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-24d1d0665796f643",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 0)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-714b30a64a069868",
+                "constraint-v1-315d337c5c97dff2"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-42c5570ad2dbe45f",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-714b30a64a069868",
+                "constraint-v1-315d337c5c97dff2"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost": "1"
+      },
+      "constraint": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0) AND (not (and (not (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost (- 1))) (not (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)))) AND (<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-7bb324a9f77cdcd5",
+            "constraint-v1-f3298dea8119796f",
+            "constraint-v1-9ab182525a2ee633"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-2049bef9e3c0d576"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-2049bef9e3c0d576",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+          "formula": "(<= 1 Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-7bb324a9f77cdcd5",
+                "constraint-v1-f3298dea8119796f",
+                "constraint-v1-9ab182525a2ee633"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    },
+    {
+      "level": "line",
+      "router": "a",
+      "config_owner": "a",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "configs": [
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200"
+      ],
+      "original_values": {
+        "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200": "200"
+      },
+      "constraint": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+      "unrestricted": false,
+      "source_branch_count": 1,
+      "sources": [
+        {
+          "provenance_id": "provenance-v1-06295230fe1abce1",
+          "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+          "branch_name": "a-x",
+          "router": "a",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "unrestricted": false,
+          "constraint_ids": [
+            "constraint-v1-170aaa5351de7680",
+            "constraint-v1-f7e093d9e05fafbd"
+          ]
+        }
+      ],
+      "constraint_ids": [
+        "constraint-v1-11b07a9c968a9713",
+        "constraint-v1-c05f16a5d08cb277"
+      ],
+      "constraint_provenance": [
+        {
+          "constraint_id": "constraint-v1-11b07a9c968a9713",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+          "formula": "(>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-170aaa5351de7680",
+                "constraint-v1-f7e093d9e05fafbd"
+              ]
+            }
+          ]
+        },
+        {
+          "constraint_id": "constraint-v1-c05f16a5d08cb277",
+          "level": "line",
+          "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+          "formula": "(<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)",
+          "sources": [
+            {
+              "provenance_id": "provenance-v1-06295230fe1abce1",
+              "branch_name": "a-x",
+              "source_constraint_ids": [
+                "constraint-v1-170aaa5351de7680",
+                "constraint-v1-f7e093d9e05fafbd"
+              ]
+            }
+          ]
+        }
+      ],
+      "equivalence_check": "UNSAT"
+    }
+  ]
+}

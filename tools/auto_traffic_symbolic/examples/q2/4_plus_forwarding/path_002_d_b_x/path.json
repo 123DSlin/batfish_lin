@@ -1,0 +1,50 @@
+{
+  "path": [
+    "d",
+    "b",
+    "x"
+  ],
+  "condition_smt": "(and (and (and (<= (+ (ite (not |LINK-UP-a_d|) 1 0) (ite (not |LINK-UP-a_s|) 1 0) (ite (not |LINK-UP-a_x|) 1 0) (ite (not |LINK-UP-b_d|) 1 0) (ite (not |LINK-UP-b_s|) 1 0) (ite (not |LINK-UP-b_x|) 1 0) (ite (not |LINK-UP-d_x|) 1 0)) 2) (and (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-b_d| |LINK-UP-b_x|)) (and (not (and (not (and (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and true |LINK-UP-a_d| |LINK-UP-a_x|)) (not (and true |LINK-UP-a_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-b_x|)) (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_s| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) (not (and true |LINK-UP-d_x|)) true |LINK-UP-a_d| |LINK-UP-a_x| |LINK-UP-b_d|)) (not (and (not (and true |LINK-UP-b_s|)) (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_d| |LINK-UP-d_x|)) (not (and (not (and true |LINK-UP-b_x|)) true |LINK-UP-b_s|)) true |LINK-UP-b_x|)))",
+  "outcome": "DELIVERED",
+  "devices": [
+    {
+      "step": 1,
+      "device": "b",
+      "branch_name": "b-x",
+      "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+      "on_path": true,
+      "branch_file": "path_002_d_b_x/b/b-x_3dcd3d6b845c/branch.json",
+      "seed_file": "path_002_d_b_x/b/b-x_3dcd3d6b845c/seed.smt2",
+      "field_subspecs": "path_002_d_b_x/b/b-x_3dcd3d6b845c/field_level_subspecs.txt",
+      "line_subspecs": "path_002_d_b_x/b/b-x_3dcd3d6b845c/line_level_subspecs.txt"
+    },
+    {
+      "step": 2,
+      "device": "d",
+      "branch_name": "d-b-x",
+      "candidate_id": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc",
+      "on_path": true,
+      "branch_file": "path_002_d_b_x/d/d-b-x_2637e9de30fc/branch.json",
+      "seed_file": "path_002_d_b_x/d/d-b-x_2637e9de30fc/seed.smt2",
+      "field_subspecs": "path_002_d_b_x/d/d-b-x_2637e9de30fc/field_level_subspecs.txt",
+      "line_subspecs": "path_002_d_b_x/d/d-b-x_2637e9de30fc/line_level_subspecs.txt"
+    },
+    {
+      "step": 3,
+      "device": "x",
+      "branch_name": "x",
+      "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+      "on_path": true,
+      "branch_file": "path_002_d_b_x/x/x_fe87d77b2af8/branch.json",
+      "seed_file": "path_002_d_b_x/x/x_fe87d77b2af8/seed.smt2",
+      "field_subspecs": "path_002_d_b_x/x/x_fe87d77b2af8/field_level_subspecs.txt",
+      "line_subspecs": "path_002_d_b_x/x/x_fe87d77b2af8/line_level_subspecs.txt"
+    }
+  ],
+  "all_devices": [
+    "b",
+    "d",
+    "x"
+  ],
+  "contract_scope": "forwarding-step-branches-plus-off-path-empty"
+}
