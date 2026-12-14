@@ -1,0 +1,30 @@
+..F.........F
+======================================================================
+FAIL: test_derives_every_consistent_branch (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_derives_every_consistent_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/batfish/tools/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 46, in test_derives_every_consistent_branch
+    self.assertEqual(self.report.status, "PASS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+======================================================================
+FAIL: test_writes_only_compact_and_structured_reports (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_writes_only_compact_and_structured_reports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/batfish/tools/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 406, in test_writes_only_compact_and_structured_reports
+    self.assertIn(
+    ~~~~~~~~~~~~~^
+        "Line Group: Config_r4_RouteFilterList_pl__Line1", line_text
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'Line Group: Config_r4_RouteFilterList_pl__Line1' not found in 'Line-Level Subspecs\n==================\n\nLine Group: Config_r1_RouteFilterList_pl__Line1\nSubspecs (2):\n  1. (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length 0) AND (<= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length 32) AND (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_end 0) AND (<= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_end 32) AND (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_start 0) AND (<= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_start 32) AND (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_end Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length) AND (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_start Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length) [from r4-r2-r1]\n  2. (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length 0) AND (= ((_ extract 7 0) Config_r1_RouteFilterList_pl__Line1__10_0_0_0__mask) #x00) AND (= (concat #x0 ((_ extract 27 27) Config_r1_RouteFilterList_pl__Line1__10_0_0_0__mask) #b0 ((_ extract 25 25) Config_r1_RouteFilterList_pl__Line1__10_0_0_0__mask) #b0000000000000000000000000) (bvand Config_r1_RouteFilterList_pl__Line1__10_0_0_0__ip Config_r1_RouteFilterList_pl__Line1__10_0_0_0__mask)) AND Config_r1_RouteFilterList_pl__Line1__10_0_0_0__action AND (>= Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_end Config_r1_RouteFilterList_pl__Line1__10_0_0_0__length) AND Config_r1_RouteFilterList_pl__Line1__10_0_0_0__enable AND (= 24 Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_start) AND (= 24 Config_r1_RouteFilterList_pl__Line1__10_0_0_0__prefix_range_end) [from r4-r1]\n--------------------------------------------------\n\nLine Group: Config_r1_RoutingPolicy_REDISTRIBUTE_CONNECTED__Seq10__Line1\nSubspecs (2):\n  1. Config_r1_RoutingPolicy_REDISTRIBUTE_CONNECTED__Seq10__Line1__match_prefixlist_enable [from r4-r1]\n  2. empty\n--------------------------------------------------\n\n'
+
+----------------------------------------------------------------------
+Ran 13 tests in 109.002s
+
+FAILED (failures=2)

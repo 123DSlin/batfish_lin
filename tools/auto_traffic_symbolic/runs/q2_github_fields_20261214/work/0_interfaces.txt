@@ -1,0 +1,16 @@
+a,GigabitEthernet0/2
+d,GigabitEthernet0/0
+x,GigabitEthernet0/0
+a,GigabitEthernet0/1
+b,GigabitEthernet0/2
+a,GigabitEthernet0/0
+d,GigabitEthernet0/1
+x,GigabitEthernet0/1
+s,GigabitEthernet0/0
+b,GigabitEthernet0/0
+x,Loopback0
+x,GigabitEthernet0/2
+d,GigabitEthernet0/2
+b,GigabitEthernet0/1
+s,Loopback0
+s,GigabitEthernet0/1

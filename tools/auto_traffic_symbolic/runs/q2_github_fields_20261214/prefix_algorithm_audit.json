@@ -1,0 +1,426 @@
+{
+  "status": "PASS",
+  "semantics": "encoded IP/mask pair; other configuration pinned; full branch scenarios",
+  "full_seed_checks": [
+    {
+      "branch": "a-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "a-s",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "a-d-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-s",
+      "field": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-s",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-x",
+      "field": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-d-x",
+      "field": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "b-d-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "d-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "d-b-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "d-a-x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "s",
+      "field": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    },
+    {
+      "branch": "x",
+      "field": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "covering_pair_counterexample": "unsat",
+      "report_equivalence": "UNSAT"
+    }
+  ],
+  "final_cover_equivalence": {
+    "x": "UNSAT",
+    "s": "UNSAT"
+  },
+  "canonical_cover_witnesses": [
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/0",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/1",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/2",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/3",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/4",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "0.0.0.0/5",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "4.0.0.0/6",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "4.0.0.0/7",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/8",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/9",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/10",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/11",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/12",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.0.0.0/13",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.4.0.0/14",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.4.0.0/15",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/16",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/17",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/18",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/19",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/20",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.0.0/21",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.4.0/22",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.4.0/23",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/25",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/26",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/27",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/28",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.0/29",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.4/30",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.4/31",
+      "result": "SAT"
+    },
+    {
+      "owner": "x",
+      "prefix": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/0",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/1",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/2",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/3",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/4",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "0.0.0.0/5",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "4.0.0.0/6",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "4.0.0.0/7",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/8",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/9",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/10",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/11",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/12",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.0.0.0/13",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.4.0.0/14",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.4.0.0/15",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/16",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/17",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/18",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/19",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/20",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.0.0/21",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.4.0/22",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.4.0/23",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/25",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/26",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/27",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/28",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.0/29",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.4/30",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.4/31",
+      "result": "SAT"
+    },
+    {
+      "owner": "s",
+      "prefix": "5.5.5.5/32",
+      "result": "SAT"
+    }
+  ]
+}

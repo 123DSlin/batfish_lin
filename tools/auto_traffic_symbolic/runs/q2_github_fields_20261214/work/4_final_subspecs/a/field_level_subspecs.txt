@@ -1,0 +1,23 @@
+Field-Level Subspecs
+====================
+
+Config Variable: Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150
+Subspecs (1):
+  1. (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 100) AND (<= Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150 200)
+--------------------------------------------------
+
+Config Variable: Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost
+Subspecs (1):
+  1. (>= Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost 0)
+--------------------------------------------------
+
+Config Variable: Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable
+Subspecs (1):
+  1. Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable
+--------------------------------------------------
+
+Config Variable: Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200
+Subspecs (1):
+  1. (>= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 150) AND (<= Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200 4294967295)
+--------------------------------------------------
+

@@ -862,13 +862,14 @@ class SymbolicSubspecifier:
                 f"{conditions.failure_budget_name}, expected {expected_budget_name}"
             )
 
-        field_batch = self._project_targets(
-            document, branch, branch_token, level="field"
+        line_batch = self._project_targets(
+            document, branch, branch_token, level="line"
         )
-        line_batch = (
-            _TargetBatch((), 0, 0)
-            if field_batch.error is not None
-            else self._project_targets(document, branch, branch_token, level="line")
+        # A line failure must not suppress independent field projections.
+        # Available line candidates are optional; remaining fields use the seed.
+        field_batch = self._project_targets(
+            document, branch, branch_token, level="field",
+            line_targets={item.name: item for item in line_batch.targets},
         )
         field_results = tuple(
             BranchFieldSubspec(
@@ -937,6 +938,7 @@ class SymbolicSubspecifier:
         branch_token: str,
         *,
         level: str,
+        line_targets: Optional[dict[str, _ProjectedTarget]] = None,
     ) -> _TargetBatch:
         if level not in {"field", "line"}:
             raise ValueError(f"unsupported subspecification level: {level}")
@@ -959,6 +961,7 @@ class SymbolicSubspecifier:
                     identifier=identifier,
                     level=level,
                     is_pair=level == "field" and len(pins) == 2,
+                    line_target=(line_targets or {}).get(_line_group_name(pins[0].name)),
                 )
             except (
                 OSError,
@@ -1066,6 +1069,7 @@ class SymbolicSubspecifier:
         identifier: str,
         level: str,
         is_pair: bool,
+        line_target: Optional[_ProjectedTarget] = None,
     ) -> tuple[str, str, float, dict[str, Any]]:
         if level not in {"field", "line"}:
             raise ValueError(f"unsupported subspecification level: {level}")
@@ -1085,6 +1089,19 @@ class SymbolicSubspecifier:
                 is_pair=is_pair,
             )
             audit = self._projection_audit(problem, method)
+            if method == "symbolic-line-specialization":
+                assert line_target is not None
+                audit["line_specialization"] = {
+                    "line_group": line_target.name,
+                    "line_constraint": line_target.constraint,
+                    "joint_target_symbols": sorted(problem.target_names),
+                    "fixed_sibling_symbols": [
+                        pin.name for pin in line_target.pins
+                        if pin.name not in problem.target_names
+                    ],
+                    "upstream": "speclens/4_subspec_simplifier.py:_compute_subspec_field_level_pair_from_line_level",
+                    "equivalence_check": "UNSAT",
+                }
             released_indices, _, _ = document._target_dependent_route_snapshots(problem.target_names)
             excluded = {p.assertion_index for p in pins} | set(released_indices)
             audit['derivation_provenance'] = dict(
@@ -1115,6 +1132,14 @@ class SymbolicSubspecifier:
         )
         if self._is_exact_projection(document, problem, domain_candidate):
             return finish(domain_candidate, "symbolic-domain-equivalent")
+
+        if line_target is not None:
+            try:
+                candidate = self._specialize_line_target(document, pins, problem, line_target)
+            except (OSError, SubspecificationError, subprocess.SubprocessError):
+                candidate = None
+            if candidate is not None:
+                return finish(candidate, "symbolic-line-specialization")
 
         try:
             staged = self._staged_symbolic_projection(
@@ -1152,6 +1177,38 @@ class SymbolicSubspecifier:
             projected, pins, document.declarations, document.config_pins
         )
         return finish(projected, "symbolic-quantified-projection")
+
+    def _specialize_line_target(
+        self,
+        document: _SmtDocument,
+        pins: tuple[ConfigPin, ...],
+        problem: _ProjectionProblem,
+        line_target: _ProjectedTarget,
+    ) -> Optional[str]:
+        """Follow SpecLens's line-to-field specialization, keeping an IP/mask pair free.
+
+        Upstream restores sibling configuration equalities before simplifying
+        the line goal. Substitute those same constants structurally here. A
+        symbolic field may retain different route observations than its parent
+        line, so only accept the candidate after checking the full field seed.
+        Otherwise retain direct symbolic projection; never pin a vanished target
+        to its original value as a fallback.
+        """
+        if not problem.target_names.issubset({pin.name for pin in line_target.pins}):
+            return None
+        concrete_values = {
+            pin.name: parse_smt2_sexpr(tokenize_smt2_sexpr(pin.original_value))
+            for pin in document.config_pins if pin.name not in problem.target_names
+        }
+        expression = parse_smt2_sexpr(tokenize_smt2_sexpr(
+            subspec_string_to_smt2_and(line_target.constraint) or "true"
+        ))
+        candidate = self.solver.simplify(document, _and_expression([
+            _substitute_symbols(expression, concrete_values), problem.domain_candidate,
+        ]))
+        if self._is_exact_projection(document, problem, candidate):
+            return candidate
+        return None
 
     def _is_exact_projection(
         self,

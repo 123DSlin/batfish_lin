@@ -1,0 +1,1402 @@
+{
+  "status": "PASS",
+  "field_methods": {
+    "symbolic-line-specialization": 36,
+    "symbolic-domain-equivalent": 99,
+    "symbolic-staged-projection": 2
+  },
+  "checks": [
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:lines",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:lines",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:lines",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": false
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_s_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_s_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_s_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3:lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:fields",
+      "target": "Config_s_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:lines",
+      "target": "Config_s_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334:lines",
+      "target": "Config_s_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:fields",
+      "target": "Config_x_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8:lines",
+      "target": "Config_x_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1__set_localpreference_150",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1__set_localpreference_200",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost",
+      "equivalence": "PASS",
+      "text_identical": false
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "fields",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_a_RoutingPolicy_FROM_S__Seq0__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_a_RoutingPolicy_FROM_X__Seq0__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_b_CommunityList_PREPEND_S__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_b_RoutingPolicy_FROM_S__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_b_RoutingPolicy_FROM_X__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_s_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_s_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_x_RouteFilterList_TARGET__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_x_RoutingPolicy_BLOCK_REIMPORT__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    },
+    {
+      "scope": "lines",
+      "target": "Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1",
+      "equivalence": "PASS",
+      "text_identical": true
+    }
+  ]
+}

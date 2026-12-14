@@ -1,0 +1,38 @@
+Field-Level Subspecs
+====================
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__65050_10__community
+Subspecs (1):
+  1. (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0))
+--------------------------------------------------
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__action
+Subspecs (1):
+  1. Config_b_CommunityList_PREPEND_S__Line1__action
+--------------------------------------------------
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__enable
+Subspecs (1):
+  1. Config_b_CommunityList_PREPEND_S__Line1__enable
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable
+Subspecs (1):
+  1. Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost
+Subspecs (1):
+  1. (let ((a!1 (and (not (and (<= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 2))) (not (<= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0)) (not (and (<= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost (- 1))))))) (not a!1)) AND (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable
+Subspecs (1):
+  1. Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10
+Subspecs (1):
+  1. (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295)
+--------------------------------------------------
+

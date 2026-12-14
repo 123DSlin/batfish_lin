@@ -61,6 +61,7 @@ class SymbolicSubspecifierIntegrationTest(unittest.TestCase):
                 in {
                     "symbolic-domain-equivalent",
                     "symbolic-staged-projection",
+                    "symbolic-line-specialization",
                     "symbolic-quantified-projection",
                 }
                 for branch in self.report.branches
@@ -197,7 +198,7 @@ class SymbolicSubspecifierIntegrationTest(unittest.TestCase):
                 "set_localpreference_50"
             )
         )
-        self.assertEqual(result.derivation, "symbolic-staged-projection")
+        self.assertIn(result.derivation, {"symbolic-staged-projection", "symbolic-line-specialization"})
         self.assertIn(f"(<= {result.config} 200)", result.constraint)
 
     def test_symbolic_projection_survives_if_shared_normalizer_fails(self) -> None:

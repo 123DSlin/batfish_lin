@@ -1,0 +1,84 @@
+..F.E.E.EEE.F
+======================================================================
+ERROR: test_ip_and_mask_are_released_as_original_field_pair (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_ip_and_mask_are_released_as_original_field_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 317, in test_ip_and_mask_are_released_as_original_field_pair
+    result = next(
+        field
+        for field in branch.fields
+        if field.config.endswith("__ip")
+    )
+StopIteration
+
+======================================================================
+ERROR: test_nontrivial_result_comes_from_staged_symbolic_projection (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_nontrivial_result_comes_from_staged_symbolic_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 193, in test_nontrivial_result_comes_from_staged_symbolic_projection
+    result = next(
+        field
+    ...<4 lines>...
+        )
+    )
+StopIteration
+
+======================================================================
+ERROR: test_selected_local_preference_is_recomputed_not_frozen (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_selected_local_preference_is_recomputed_not_frozen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 123, in test_selected_local_preference_is_recomputed_not_frozen
+    result = next(
+        field
+    ...<4 lines>...
+        )
+    )
+StopIteration
+
+======================================================================
+ERROR: test_selected_r1_local_preference_retains_tie_boundary (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_selected_r1_local_preference_retains_tie_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 158, in test_selected_r1_local_preference_retains_tie_boundary
+    result = next(
+        field
+    ...<4 lines>...
+        )
+    )
+StopIteration
+
+======================================================================
+ERROR: test_symbolic_projection_preserves_expected_local_preference_ranges (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_symbolic_projection_preserves_expected_local_preference_ranges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 110, in test_symbolic_projection_preserves_expected_local_preference_ranges
+    result = next(
+        field for field in branch.fields if field.config.endswith(target_suffix)
+    )
+StopIteration
+
+======================================================================
+FAIL: test_derives_every_consistent_branch (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_derives_every_consistent_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 46, in test_derives_every_consistent_branch
+    self.assertEqual(self.report.status, "PASS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+======================================================================
+FAIL: test_writes_only_compact_and_structured_reports (test_branch_simplifier.SymbolicSubspecifierIntegrationTest.test_writes_only_compact_and_structured_reports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/tests/test_branch_simplifier.py", line 390, in test_writes_only_compact_and_structured_reports
+    self.assertIn("Config Variable:", field_text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Config Variable:' not found in 'Field-Level Subspecs\n====================\n\nNo field-level subspecs found.\n'
+
+----------------------------------------------------------------------
+Ran 13 tests in 67.268s
+
+FAILED (failures=2, errors=5)

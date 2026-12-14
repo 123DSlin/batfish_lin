@@ -1,0 +1,84 @@
+SYMBOLIC ROUTING INFORMATION BASE
+Guards describe route availability and final selection conditions.
+
+MAIN RIB (guarded forwarding selections)
+Node     VRF       Network            Protocol   Metric   AD    NextHop    NextHopIP        NextHopInterface   AvailabilityGuard            SelectionGuard                                          ForwardingPath
+========================================================================================================================================================================
+a        default   10.1.3.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/0 a_d                          a_d                                                     a
+a        default   10.1.3.2/32        LOCAL      0        0     null       -                GigabitEthernet0/0 a_d                          a_d                                                     a
+a        default   10.1.4.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/1 a_x                          a_x                                                     a
+a        default   10.1.4.1/32        LOCAL      0        0     null       -                GigabitEthernet0/1 a_x                          a_x                                                     a
+a        default   10.1.8.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/2 a_s                          a_s                                                     a
+a        default   10.1.8.1/32        LOCAL      0        0     null       -                GigabitEthernet0/2 a_s                          a_s                                                     a
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (and b_x b_d (not d_x) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d))) (and b_x b_d (not d_x) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d))) a -> d -> b -> x
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (let ((a!1 (not (and b_x b_d (not d_x) (not (and a_x a_d)) a_d)))) (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d)) a!1)) (let ((a!1 (not (and b_x b_d (not d_x) (not (and a_x a_d)) a_d)))) (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d)) a!1)) a -> d -> b -> s
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (and d_x a_d (not a_s) (not a_x)) (and d_x a_d (not a_s) (not a_x))                       a -> d -> x
+a        default   5.5.5.5/32         BGP        0        20    x          10.1.4.2         -                  a_x                          a_x                                                     a -> x
+a        default   5.5.5.5/32         BGP        0        20    s          10.1.8.2         -                  (and a_s (not a_x))          (and a_s (not a_x))                                     a -> s
+b        default   10.1.5.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/0 b_d                          b_d                                                     b
+b        default   10.1.5.2/32        LOCAL      0        0     null       -                GigabitEthernet0/0 b_d                          b_d                                                     b
+b        default   10.1.6.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/1 b_x                          b_x                                                     b
+b        default   10.1.6.1/32        LOCAL      0        0     null       -                GigabitEthernet0/1 b_x                          b_x                                                     b
+b        default   10.1.7.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/2 b_s                          b_s                                                     b
+b        default   10.1.7.1/32        LOCAL      0        0     null       -                GigabitEthernet0/2 b_s                          b_s                                                     b
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and a_x a_d (not d_x) b_d (not b_s) (not b_x) (not (and d_x b_d))) (and a_x a_d (not d_x) b_d (not b_s) (not b_x) (not (and d_x b_d))) b -> d -> a -> x
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d)) b_d (not b_s) (not b_x) (not (and d_x b_d)) (not (and a_x a_d (not d_x) b_d))) (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d)) b_d (not b_s) (not b_x) (not (and d_x b_d)) (not (and a_x a_d (not d_x) b_d))) b -> d -> a -> s
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and d_x b_d (not b_s) (not b_x)) (and d_x b_d (not b_s) (not b_x))                       b -> d -> x
+b        default   5.5.5.5/32         BGP        10       20    x          10.1.6.2         -                  b_x                          (let ((a!1 (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d)) b_d (not b_s) (not b_x) (not (and d_x b_d)) (not (and a_x a_d (not d_x) b_d)))) (a!2 (not (and a_x a_d (not d_x) b_d (not b_s) (not b_x) (not (and d_x b_d)))))) (and b_x (not (and b_s (not b_x))) (not a!1) (not (and d_x b_d (not b_s) (not b_x))) a!2)) b -> x
+b        default   5.5.5.5/32         BGP        0        20    s          10.1.7.2         -                  (and b_s (not b_x))          (and b_s (not b_x))                                     b -> s
+d        default   10.1.1.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/0 d_x                          d_x                                                     d
+d        default   10.1.1.1/32        LOCAL      0        0     null       -                GigabitEthernet0/0 d_x                          d_x                                                     d
+d        default   10.1.3.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/1 a_d                          a_d                                                     d
+d        default   10.1.3.1/32        LOCAL      0        0     null       -                GigabitEthernet0/1 a_d                          a_d                                                     d
+d        default   10.1.5.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/2 b_d                          b_d                                                     d
+d        default   10.1.5.1/32        LOCAL      0        0     null       -                GigabitEthernet0/2 b_d                          b_d                                                     d
+d        default   5.5.5.5/32         BGP        0        20    a          10.1.3.2         -                  (and a_x a_d (not d_x))      (and a_x a_d (not d_x))                                 d -> a -> x
+d        default   5.5.5.5/32         BGP        0        20    a          10.1.3.2         -                  (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d))) (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d))) d -> a -> s
+d        default   5.5.5.5/32         BGP        0        20    b          10.1.5.2         -                  (and b_x b_d (not d_x) (not (and a_x a_d))) (and b_x b_d (not d_x) (not (and a_x a_d)))             d -> b -> x
+d        default   5.5.5.5/32         BGP        0        20    b          10.1.5.2         -                  (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) (not (and b_x b_d))) (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) (not (and b_x b_d))) d -> b -> s
+d        default   5.5.5.5/32         BGP        0        20    x          10.1.1.2         -                  d_x                          d_x                                                     d -> x
+s        default   10.1.7.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/0 b_s                          b_s                                                     s
+s        default   10.1.7.2/32        LOCAL      0        0     null       -                GigabitEthernet0/0 b_s                          b_s                                                     s
+s        default   10.1.8.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/1 a_s                          a_s                                                     s
+s        default   10.1.8.2/32        LOCAL      0        0     null       -                GigabitEthernet0/1 a_s                          a_s                                                     s
+s        default   5.5.5.5/32         CONNECTED  0        0     null       -                Loopback0          true                         true                                                    s
+x        default   10.1.1.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/0 d_x                          d_x                                                     x
+x        default   10.1.1.2/32        LOCAL      0        0     null       -                GigabitEthernet0/0 d_x                          d_x                                                     x
+x        default   10.1.4.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/1 a_x                          a_x                                                     x
+x        default   10.1.4.2/32        LOCAL      0        0     null       -                GigabitEthernet0/1 a_x                          a_x                                                     x
+x        default   10.1.6.0/30        CONNECTED  0        0     null       -                GigabitEthernet0/2 b_x                          b_x                                                     x
+x        default   10.1.6.2/32        LOCAL      0        0     null       -                GigabitEthernet0/2 b_x                          b_x                                                     x
+x        default   5.5.5.5/32         CONNECTED  0        0     null       -                Loopback0          true                         true                                                    x
+
+BGP LOC-RIB (protocol detail)
+Node     VRF       Network            Protocol   Metric   AD    NextHop    NextHopIP        NextHopInterface   AvailabilityGuard            SelectionGuard                                          AdvertisementPath
+========================================================================================================================================================================
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (and b_x b_d (not d_x) (not (and a_x a_d)) a_d) (and b_x b_d (not d_x) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d))) x -> b -> d -> a
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) a_d) (let ((a!1 (not (and b_x b_d (not d_x) (not (and a_x a_d)) a_d)))) (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) a_d (not a_s) (not a_x) (not (and d_x a_d)) a!1)) s -> b -> d -> a
+a        default   5.5.5.5/32         BGP        0        20    d          10.1.3.1         -                  (and d_x a_d)                (and d_x a_d (not a_s) (not a_x))                       x -> d -> a
+a        default   5.5.5.5/32         BGP        0        20    x          10.1.4.2         -                  a_x                          a_x                                                     x -> a
+a        default   5.5.5.5/32         BGP        0        20    s          10.1.8.2         -                  a_s                          (and a_s (not a_x))                                     s -> a
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and a_x a_d (not d_x) b_d)  (and a_x a_d (not d_x) b_d (not b_s) (not b_x) (not (and d_x b_d))) x -> a -> d -> b
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d)) b_d) (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d)) b_d (not b_s) (not b_x) (not (and d_x b_d)) (not (and a_x a_d (not d_x) b_d))) s -> a -> d -> b
+b        default   5.5.5.5/32         BGP        0        20    d          10.1.5.1         -                  (and d_x b_d)                (and d_x b_d (not b_s) (not b_x))                       x -> d -> b
+b        default   5.5.5.5/32         BGP        10       20    x          10.1.6.2         -                  b_x                          b_x                                                     x -> b
+b        default   5.5.5.5/32         BGP        0        20    s          10.1.7.2         -                  b_s                          (and b_s (not b_x))                                     s -> b
+d        default   5.5.5.5/32         BGP        0        20    a          10.1.3.2         -                  (and a_x a_d)                (and a_x a_d (not d_x))                                 x -> a -> d
+d        default   5.5.5.5/32         BGP        0        20    a          10.1.3.2         -                  (and a_s (not a_x) a_d)      (and a_s (not a_x) a_d (not d_x) (not (and a_x a_d)) (not (and b_x b_d))) s -> a -> d
+d        default   5.5.5.5/32         BGP        0        20    b          10.1.5.2         -                  (and b_x b_d)                (and b_x b_d (not d_x) (not (and a_x a_d)))             x -> b -> d
+d        default   5.5.5.5/32         BGP        0        20    b          10.1.5.2         -                  (and b_s (not b_x) b_d)      (and b_s (not b_x) b_d (not d_x) (not (and a_s (not a_x) a_d)) (not (and a_x a_d)) (not (and b_x b_d))) s -> b -> d
+d        default   5.5.5.5/32         BGP        0        20    x          10.1.1.2         -                  d_x                          d_x                                                     x -> d
+s        default   5.5.5.5/32         BGP        0        20    null       -                -                  true                         true                                                    s
+x        default   5.5.5.5/32         BGP        0        20    null       -                -                  true                         true                                                    x
+
+IS-IS LEVEL-1 RIB (protocol detail)
+Node     VRF       Network            Protocol   Metric   AD    NextHop    NextHopIP        NextHopInterface   AvailabilityGuard            SelectionGuard                                          AdvertisementPath
+========================================================================================================================================================================
+
+IS-IS LEVEL-2 RIB (protocol detail)
+Node     VRF       Network            Protocol   Metric   AD    NextHop    NextHopIP        NextHopInterface   AvailabilityGuard            SelectionGuard                                          AdvertisementPath
+========================================================================================================================================================================
+
+SR POLICY CANDIDATES AND FORWARDING BRANCHES
+Kind               Node     VRF       Color    Endpoint         Policy               Candidate          Pref     Weight   SegmentList        Labels               NextHops           AvailabilityGuard        SelectionGuard
+========================================================================================================================================================================

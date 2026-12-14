@@ -86,6 +86,16 @@ Projects every checked symbolic branch directly to field- and line-level
 configuration constraints. Failure variables remain symbolic; no concrete
 failure assignments are enumerated and no branch intersection occurs here.
 
+Stage 3 computes line contracts first, then follows SpecLens's line-to-field
+processing: IP/mask remain free together and other configuration coordinates
+are fixed to their original values. Each specialized candidate must be exactly
+equivalent to the complete symbolic field projection. If field and line route
+observations differ, or equivalence is not proved, direct symbolic projection
+is retained. No original-value equality is inserted when a target disappears
+during simplification. This preserves symbolic failure quantification and does
+not add CIDR source-command constraints or tie mask to the separately pinned
+length. See [the compatibility notes](docs/SPECLENS_PREFIX_FIELD_ALIGNMENT.md).
+
 Use `--workers N` (or `-j N`) to cap concurrent branch calculations.
 
 ```text
