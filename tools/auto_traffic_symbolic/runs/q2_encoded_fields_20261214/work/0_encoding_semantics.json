@@ -1,0 +1,5 @@
+{
+  "schema": "batfish-smt-encoding-semantics",
+  "version": 1,
+  "symbolic_prefix_length_ranges": "variable-inclusive-bounds"
+}

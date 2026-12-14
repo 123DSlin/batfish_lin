@@ -1,0 +1,15 @@
+a-d-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+a-s Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-s Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+a-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-s Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-d-x Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-d-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+d-b-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-x Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+b-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+d-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+d-a-x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+s Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+x Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip all covering pairs admitted; exact projection verified
+PASS: 14 full-seed checks; 66 canonical cover witnesses

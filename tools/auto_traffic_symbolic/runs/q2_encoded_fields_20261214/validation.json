@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "branches": 11,
+  "verified_projections": 189,
+  "fields": 29,
+  "lines": 14,
+  "cover_checks": [
+    {
+      "scope": "Stage4",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "Stage4",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "Stage4",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "stage4_plus/path_001_d_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_001_d_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_001_d_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "stage4_plus/path_002_d_b_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_002_d_b_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_002_d_b_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "stage4_plus/path_003_d_a_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_003_d_a_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "stage4_plus/path_003_d_a_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_001_d_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_001_d_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_001_d_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_002_d_b_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_002_d_b_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_002_d_b_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_003_d_a_x",
+      "candidate": "5.5.5.5/32",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_003_d_a_x",
+      "candidate": "5.5.5.0/24",
+      "result": "SAT"
+    },
+    {
+      "scope": "4_plus_forwarding/path_003_d_a_x",
+      "candidate": "6.6.6.0/24",
+      "result": "UNSAT"
+    }
+  ],
+  "path_failure_counts": [
+    {
+      "path": [
+        "d",
+        "x"
+      ],
+      "failures": 22
+    },
+    {
+      "path": [
+        "d",
+        "b",
+        "x"
+      ],
+      "failures": 2
+    },
+    {
+      "path": [
+        "d",
+        "a",
+        "x"
+      ],
+      "failures": 5
+    }
+  ],
+  "input_smt_sha256": "df2e287f6a3fe50eb58ef9feb5e11384d085d151287136f2efeefb7fc484930b"
+}

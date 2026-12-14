@@ -1,0 +1,384 @@
+{
+  "scope": {
+    "mode": "global",
+    "routers": [
+      "a",
+      "b",
+      "d",
+      "s",
+      "x"
+    ],
+    "vrf": "default",
+    "destinations": [
+      "5.5.5.5"
+    ],
+    "plane": "MAIN",
+    "k": 2,
+    "router_filter": null,
+    "prefix_filter": null
+  },
+  "status": "PASS",
+  "generated_at": "2026-12-14T07:07:40.674617+00:00",
+  "source_json": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/symbolic_route.json",
+  "hostnames_file": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/0_hostnames.txt",
+  "destinations_file": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/0_dst_ips.txt",
+  "solver": "Z3 version 4.14.0 - 64 bit",
+  "total_scope_branches": 17,
+  "eligible_branches": 11,
+  "checked_branches": 11,
+  "sat_branches": 11,
+  "unsat_branches": 0,
+  "unknown_branches": 0,
+  "error_branches": 0,
+  "scope_results": [
+    {
+      "router": "a",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "plane": "MAIN",
+      "device_encoding": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding/sliced_a_smt_encoding.smt2",
+      "status": "PASS",
+      "total_branches": 5,
+      "eligible_branches": 3,
+      "checked_branches": 3,
+      "sat_branches": 3,
+      "unsat_branches": 0,
+      "unknown_branches": 0,
+      "error_branches": 0,
+      "errors": []
+    },
+    {
+      "router": "b",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "plane": "MAIN",
+      "device_encoding": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding/sliced_b_smt_encoding.smt2",
+      "status": "PASS",
+      "total_branches": 5,
+      "eligible_branches": 3,
+      "checked_branches": 3,
+      "sat_branches": 3,
+      "unsat_branches": 0,
+      "unknown_branches": 0,
+      "error_branches": 0,
+      "errors": []
+    },
+    {
+      "router": "d",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "plane": "MAIN",
+      "device_encoding": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding/sliced_d_smt_encoding.smt2",
+      "status": "PASS",
+      "total_branches": 5,
+      "eligible_branches": 3,
+      "checked_branches": 3,
+      "sat_branches": 3,
+      "unsat_branches": 0,
+      "unknown_branches": 0,
+      "error_branches": 0,
+      "errors": []
+    },
+    {
+      "router": "s",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "plane": "MAIN",
+      "device_encoding": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding/sliced_s_smt_encoding.smt2",
+      "status": "PASS",
+      "total_branches": 1,
+      "eligible_branches": 1,
+      "checked_branches": 1,
+      "sat_branches": 1,
+      "unsat_branches": 0,
+      "unknown_branches": 0,
+      "error_branches": 0,
+      "errors": []
+    },
+    {
+      "router": "x",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "plane": "MAIN",
+      "device_encoding": "/Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding/sliced_x_smt_encoding.smt2",
+      "status": "PASS",
+      "total_branches": 1,
+      "eligible_branches": 1,
+      "checked_branches": 1,
+      "sat_branches": 1,
+      "unsat_branches": 0,
+      "unknown_branches": 0,
+      "error_branches": 0,
+      "errors": []
+    }
+  ],
+  "branches": [
+    {
+      "candidate_id": "candidate-v1-2d5fde4687af3a49514f8f16c632e38bc9f46b3c9a3b1e61ed145fb8631e2454",
+      "router": "a",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "x",
+      "selection_guard": "a_x",
+      "status": "SAT",
+      "seed_file": "seeds/a/seed_a-x.smt2",
+      "solver_seconds": 0.3328056251630187,
+      "consistency_constraints": 78,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 22/22 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-a32fe935d84b1d035d09e7e6c6a46b7349c7fc789a03e304274a76000767369d",
+      "router": "a",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "s",
+      "selection_guard": "(and (not a_x) a_s)",
+      "status": "SAT",
+      "seed_file": "seeds/a/seed_a-s.smt2",
+      "solver_seconds": 0.06867874972522259,
+      "consistency_constraints": 78,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 6/6 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-f7564ba0e412bc169ab8f9b578db4cefed22f4a67550c6453517c80d5350f324",
+      "router": "a",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "d",
+      "selection_guard": "(and (not a_s) (not a_x) a_d d_x)",
+      "status": "SAT",
+      "seed_file": "seeds/a/seed_a-d-x.smt2",
+      "solver_seconds": 0.012267041020095348,
+      "consistency_constraints": 54,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 1/1 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-60655f2723093ca139243dc14ed39ccfb78194b37abe327ed97bb9102853aa69",
+      "router": "b",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "s",
+      "selection_guard": "(and (not b_x) b_s)",
+      "status": "SAT",
+      "seed_file": "seeds/b/seed_b-s.smt2",
+      "solver_seconds": 0.0764055848121643,
+      "consistency_constraints": 78,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 6/6 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-762e779408ed917bbf3738f7ac9eb0af34a12d2b9f84ecc690963dcd3d6b845c",
+      "router": "b",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "x",
+      "selection_guard": "b_x",
+      "status": "SAT",
+      "seed_file": "seeds/b/seed_b-x.smt2",
+      "solver_seconds": 0.26815383322536945,
+      "consistency_constraints": 78,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 22/22 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-8ee60554446b4e5512bac8d2fc8fdabd1c643d1e94e5e0bf52b96fa71a105eeb",
+      "router": "b",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "d",
+      "selection_guard": "(and (not b_s) (not b_x) b_d d_x)",
+      "status": "SAT",
+      "seed_file": "seeds/b/seed_b-d-x.smt2",
+      "solver_seconds": 0.013031832873821259,
+      "consistency_constraints": 54,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 1/1 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-10284fb7f5a5ad621ea698339cc4bca7d72b0d788ab9bd1e191e4fe722bda978",
+      "router": "d",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "x",
+      "selection_guard": "d_x",
+      "status": "SAT",
+      "seed_file": "seeds/d/seed_d-x.smt2",
+      "solver_seconds": 0.27174950018525124,
+      "consistency_constraints": 100,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 22/22 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-9eb5a93c4307ca445fb61133f354640569dcc17750afc3c1faa52637e9de30fc",
+      "router": "d",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "b",
+      "selection_guard": "(or (and (not a_d) (not d_x) b_d b_x) (and (not a_x) (not d_x) b_d b_x))",
+      "status": "SAT",
+      "seed_file": "seeds/d/seed_d-b-x.smt2",
+      "solver_seconds": 0.02517908439040184,
+      "consistency_constraints": 76,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 2/2 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-fcb5ec72733f9bf7e73e1479b2fe8dcdb275a2f70503de03e54f218d7180b8c3",
+      "router": "d",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "BGP",
+      "selected_peer": "a",
+      "selection_guard": "(and (not d_x) a_d a_x)",
+      "status": "SAT",
+      "seed_file": "seeds/d/seed_d-a-x.smt2",
+      "solver_seconds": 0.057761416770517826,
+      "consistency_constraints": 76,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 5/5 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-57aec5d3ae703696df388d553d3a910695cc37c2aca4c2d634ddadb684efb334",
+      "router": "s",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "CONNECTED",
+      "selected_peer": null,
+      "selection_guard": "true",
+      "status": "SAT",
+      "seed_file": "seeds/s/seed_s.smt2",
+      "solver_seconds": 0.3431200832128525,
+      "consistency_constraints": 87,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 29/29 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    },
+    {
+      "candidate_id": "candidate-v1-254ebc2f3d977bde1e6e368391c64b090664167de5de93942798fe87d77b2af8",
+      "router": "x",
+      "vrf": "default",
+      "destination": "5.5.5.5",
+      "prefix": "5.5.5.5/32",
+      "plane": "MAIN",
+      "protocol": "CONNECTED",
+      "selected_peer": null,
+      "selection_guard": "true",
+      "status": "SAT",
+      "seed_file": "seeds/x/seed_x.smt2",
+      "solver_seconds": 0.3982167923822999,
+      "consistency_constraints": 120,
+      "diagnostics": [
+        {
+          "level": "INFO",
+          "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
+          "message": "checked 29/29 concrete failure assignments covered by the branch guard"
+        }
+      ],
+      "unsat_core": [],
+      "error": null
+    }
+  ],
+  "errors": [],
+  "schema_name": "tolerance-symbolic-consistency-report",
+  "schema_version": 2
+}

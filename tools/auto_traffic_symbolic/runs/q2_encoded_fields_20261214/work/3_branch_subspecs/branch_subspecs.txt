@@ -1,0 +1,28 @@
+================================================================================
+SYMBOLIC BRANCH SUBSPECIFICATION SUMMARY
+================================================================================
+
+Overall status: PASS
+Scope: MAIN | at-most-2 link failures
+Branches: 11 | field evaluations: 137 | line evaluations: 52
+Field projection: domain-equivalent 99 | staged-symbolic 38
+Line projection: domain-equivalent 32 | staged-symbolic 20
+Mode: forall guarded failure states, exists device state; no failure enumeration
+
+Branch results:
+  a via x     | BGP       | branch a-x            | fields 11 | lines  5 | non-original  9 | guard a_x
+  a via s     | BGP       | branch a-s            | fields 11 | lines  5 | non-original  9 | guard (and (not a_x) a_s)
+  a via d     | BGP       | branch a-d-x          | fields 11 | lines  5 | non-original  9 | guard (and (not a_s) (not a_x) a_d d_x)
+  b via s     | BGP       | branch b-s            | fields 23 | lines  9 | non-original 19 | guard (and (not b_x) b_s)
+  b via x     | BGP       | branch b-x            | fields 23 | lines  9 | non-original 19 | guard b_x
+  b via d     | BGP       | branch b-d-x          | fields 23 | lines  9 | non-original 19 | guard (and (not b_s) (not b_x) b_d d_x)
+  d via x     | BGP       | branch d-x            | fields  7 | lines  2 | non-original  5 | guard d_x
+  d via b     | BGP       | branch d-b-x          | fields  7 | lines  2 | non-original  5 | guard (or (and (not a_d) (not d_x) b_d b_x) (and (not a_x) (not d_x) b_d b_x))
+  d via a     | BGP       | branch d-a-x          | fields  7 | lines  2 | non-original  5 | guard (and (not d_x) a_d a_x)
+  s via local | CONNECTED | branch s              | fields  7 | lines  2 | non-original  5 | guard true
+  x via local | CONNECTED | branch x              | fields  7 | lines  2 | non-original  5 | guard true
+
+Exact field/line formulas are stored in the per-router reports and branch_subspecs.json; this summary does not duplicate them.
+Scenario provenance is stored as symbolic guards in branch_provenance; each formula atom references it through constraint_provenance.
+
+All branch-local subspecifications were derived. ✓

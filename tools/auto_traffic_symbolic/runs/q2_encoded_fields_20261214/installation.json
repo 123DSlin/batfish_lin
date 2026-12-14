@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "live": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1",
+  "source": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1/sources/q2_encoded_fields_20261214/q1",
+  "backup": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1/q2_encoded_fields_backup_20261214",
+  "granularity": "encoded-fields",
+  "installed_files": {
+    "refresh_data.py": "c943daa33ac8c4193708a9c75022f44886c5a47b8fa826101e641ff10cd1e724",
+    "key_subspec_english.py": "baba9dbd99329770d329e3ebe224568d1c0c26cdb4faa2606c182a364b0bd1ec",
+    "q2_english_ui.js": "3cfb0a00614dcd24065daaf10c6f85c2e16d00bc0ae53c4c6a1602474ca05a87",
+    "data.js": "887c10dbefef7403d89683572f6cb41e55ed369a815ece0794b27cb5a5c67a84",
+    "q2_path_data.js": "17d4aaa792957fd4ee0c78ea69ded2519b6625edccc61c476713a4425ebf2c62",
+    "questions/registry.json": "48fe4e2f8b8b623318d86e83bd542054852919311804529a41ce640829fa5bac",
+    "questions/q2.json": "f23cd5565b6c032d12cea03ddc0715043b2f42a91395b04e7b53c579ebcefea0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "batfish-smt-metric-domains",
+  "version": 1,
+  "bgp_as_path_length": "nonnegative-integer",
+  "bgp_only_best": "nonnegative-integer",
+  "environment_exclusive_upper_bound": 256,
+  "other_metric_exclusive_upper_bound": 65536,
+  "model_overflow": false
+}

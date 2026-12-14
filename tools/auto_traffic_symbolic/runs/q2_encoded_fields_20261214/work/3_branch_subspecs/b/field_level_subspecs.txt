@@ -1,0 +1,143 @@
+Field-Level Subspecs
+====================
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__65050_10__community
+Subspecs (2):
+  1. (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0)) [from b-s]
+  2. (not (= ((_ extract 0 0) Config_b_CommunityList_PREPEND_S__Line1__65050_10__community) #b0)) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__action
+Subspecs (2):
+  1. Config_b_CommunityList_PREPEND_S__Line1__action [from b-s]
+  2. Config_b_CommunityList_PREPEND_S__Line1__action [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_CommunityList_PREPEND_S__Line1__enable
+Subspecs (2):
+  1. Config_b_CommunityList_PREPEND_S__Line1__enable [from b-s]
+  2. Config_b_CommunityList_PREPEND_S__Line1__enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable
+Subspecs (2):
+  1. Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable [from b-s]
+  2. Config_b_RoutingPolicy_FROM_S__Seq10__Line1__match_community_list_enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost
+Subspecs (3):
+  1. (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0) AND (not (and (not (and (and (<= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1)) (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost (- 1)))) (not (<= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0)))) [from b-s]
+  2. (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 0) [from b-d-x]
+  3. (>= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable
+Subspecs (2):
+  1. Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable [from b-s]
+  2. Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10
+Subspecs (3):
+  1. (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295) [from b-d-x]
+  2. (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295) [from b-s]
+  3. (>= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 0) AND (<= Config_b_RoutingPolicy_FROM_X__Seq10__Line1__set_metric_10 4294967295) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action
+Subspecs (2):
+  1. Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action [from b-s]
+  2. Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__action [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable
+Subspecs (2):
+  1. Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable [from b-s]
+  2. Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip
+Subspecs (2):
+  1. (= (concat #b00000 ((_ extract 26 26) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 24 24) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 18 18) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 16 16) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 10 10) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 8 8) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 2 2) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 0 0) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) (bvand Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) [from b-s]
+  2. (= (concat #b00000 ((_ extract 26 26) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 24 24) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 18 18) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 16 16) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 10 10) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 8 8) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 2 2) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 0 0) Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) (bvand Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__ip Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length
+Subspecs (3):
+  1. (>= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-d-x]
+  2. (>= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-s]
+  3. (>= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end
+Subspecs (3):
+  1. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-d-x]
+  2. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-s]
+  3. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start
+Subspecs (3):
+  1. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-d-x]
+  2. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-s]
+  3. (= Config_s_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable
+Subspecs (2):
+  1. Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable [from b-s]
+  2. Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line1__match_prefixlist_enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community
+Subspecs (1):
+  1. (not (= ((_ extract 0 0) Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_65050_10__community) #b0)) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable
+Subspecs (1):
+  1. Config_s_RoutingPolicy_TAG_TO_B__Seq10__Line2__add_community_enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action
+Subspecs (1):
+  1. Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__action [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable
+Subspecs (1):
+  1. Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__enable [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip
+Subspecs (1):
+  1. (= (concat #b00000 ((_ extract 26 26) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 24 24) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 18 18) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 16 16) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 10 10) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 8 8) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b00000 ((_ extract 2 2) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask) #b0 ((_ extract 0 0) Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) (bvand Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__ip Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__mask)) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length
+Subspecs (3):
+  1. (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-d-x]
+  2. (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-s]
+  3. (>= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 0) AND (<= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__length 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end
+Subspecs (3):
+  1. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-d-x]
+  2. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-s]
+  3. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_end 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start
+Subspecs (3):
+  1. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-d-x]
+  2. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-s]
+  3. (= Config_x_RouteFilterList_TARGET__Line1__5_5_5_5__prefix_range_start 32) [from b-x]
+--------------------------------------------------
+
+Config Variable: Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable
+Subspecs (1):
+  1. Config_x_RoutingPolicy_ORIGINATE__Seq10__Line1__match_prefixlist_enable [from b-x]
+--------------------------------------------------
+

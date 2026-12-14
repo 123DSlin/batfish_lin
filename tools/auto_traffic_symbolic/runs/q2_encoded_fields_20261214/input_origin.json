@@ -1,0 +1,9 @@
+{
+  "original_source": "/Users/linyaxuan/codes/Traffic/Userstudy /userstudy_1/sources/demo1_no_d_prepend_20261203/q1",
+  "pipeline": "auto_traffic_symbolic",
+  "granularity": "encoded-fields",
+  "k": 2,
+  "destination": "5.5.5.5/32",
+  "source": "d",
+  "final_node": "x"
+}

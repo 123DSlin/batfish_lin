@@ -1,0 +1,11 @@
+{
+  "granularity": "encoded-fields",
+  "pipeline": "auto_traffic_symbolic",
+  "files": {
+    "smt_encoding.smt2": "df2e287f6a3fe50eb58ef9feb5e11384d085d151287136f2efeefb7fc484930b",
+    "symbolic_route.json": "a354da85929fc396b88992490301279fe2760772fa56641dd857fe8a642e2661",
+    "encoded_view.json": "15cb82bf6415e68b6e994dbef832b38bf75e683cbc5525d8bf4f5c2c636e89c3",
+    "3_branch_subspecs/branch_subspecs.json": "6cda7baff3003e8b9095c218d753fcbb933681972c25abee5931a04e4e585489",
+    "4_final_subspecs/final_subspecs.json": "bc6402e4c1f32eaa51f3bcc90c15b8aeec76902db052a18c406ef44b83e91d05"
+  }
+}

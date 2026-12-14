@@ -1,0 +1,111 @@
+================================================================================
+Stage 1/4: SMT slicing
+================================================================================
+✓ Symbolic device slicing PASS | devices=5 | required-symbols=235
+Output: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/1_sliced_device_smt_encoding
+Stage 1 completed in 0.21s.
+
+================================================================================
+Stage 2/4: consistency checking
+================================================================================
+================================================================================
+SYMBOLIC ROUTE CONSISTENCY CHECK SUMMARY
+================================================================================
+
+Overall status: PASS
+Scope: global | VRF default | MAIN | at-most-2 link failures
+Routers: a, b, d, s, x
+Destinations: 5.5.5.5
+Branches: eligible=11/17 | checked=11
+Results: SAT 11 | UNSAT 0 | UNKNOWN 0 | ERROR 0
+
+Device results:
+  Device a        | Destination 5.5.5.5            | Eligible 3/5 | SAT 3/3 | Status PASS
+  Device b        | Destination 5.5.5.5            | Eligible 3/5 | SAT 3/3 | Status PASS
+  Device d        | Destination 5.5.5.5            | Eligible 3/5 | SAT 3/3 | Status PASS
+  Device s        | Destination 5.5.5.5            | Eligible 1/1 | SAT 1/1 | Status PASS
+  Device x        | Destination 5.5.5.5            | Eligible 1/1 | SAT 1/1 | Status PASS
+
+All eligible branches are consistent. ✓
+Summary: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/2_consistency_check/consistency_report.txt
+Full details: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/2_consistency_check/consistency_report.json
+Stage 2 completed in 1.93s.
+
+================================================================================
+Stage 3/4: branch simplification
+================================================================================
+================================================================================
+SYMBOLIC BRANCH SUBSPECIFICATION SUMMARY
+================================================================================
+
+Overall status: PASS
+Scope: MAIN | at-most-2 link failures
+Branches: 11 | field evaluations: 137 | line evaluations: 52
+Field projection: domain-equivalent 99 | staged-symbolic 38
+Line projection: domain-equivalent 32 | staged-symbolic 20
+Mode: forall guarded failure states, exists device state; no failure enumeration
+
+Branch results:
+  a via x     | BGP       | branch a-x            | fields 11 | lines  5 | non-original  9 | guard a_x
+  a via s     | BGP       | branch a-s            | fields 11 | lines  5 | non-original  9 | guard (and (not a_x) a_s)
+  a via d     | BGP       | branch a-d-x          | fields 11 | lines  5 | non-original  9 | guard (and (not a_s) (not a_x) a_d d_x)
+  b via s     | BGP       | branch b-s            | fields 23 | lines  9 | non-original 19 | guard (and (not b_x) b_s)
+  b via x     | BGP       | branch b-x            | fields 23 | lines  9 | non-original 19 | guard b_x
+  b via d     | BGP       | branch b-d-x          | fields 23 | lines  9 | non-original 19 | guard (and (not b_s) (not b_x) b_d d_x)
+  d via x     | BGP       | branch d-x            | fields  7 | lines  2 | non-original  5 | guard d_x
+  d via b     | BGP       | branch d-b-x          | fields  7 | lines  2 | non-original  5 | guard (or (and (not a_d) (not d_x) b_d b_x) (and (not a_x) (not d_x) b_d b_x))
+  d via a     | BGP       | branch d-a-x          | fields  7 | lines  2 | non-original  5 | guard (and (not d_x) a_d a_x)
+  s via local | CONNECTED | branch s              | fields  7 | lines  2 | non-original  5 | guard true
+  x via local | CONNECTED | branch x              | fields  7 | lines  2 | non-original  5 | guard true
+
+Exact field/line formulas are stored in the per-router reports and branch_subspecs.json; this summary does not duplicate them.
+Scenario provenance is stored as symbolic guards in branch_provenance; each formula atom references it through constraint_provenance.
+
+All branch-local subspecifications were derived. ✓
+Parallel branch workers: 4
+Summary: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/branch_subspecs.txt
+Full details: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/branch_subspecs.json
+Per-verification-router branch outputs (final subspecs are grouped by config owner in stage 4):
+  a: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/a/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/a/line_level_subspecs.txt
+  b: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/b/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/b/line_level_subspecs.txt
+  d: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/d/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/d/line_level_subspecs.txt
+  s: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/s/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/s/line_level_subspecs.txt
+  x: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/x/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/3_branch_subspecs/x/line_level_subspecs.txt
+Stage 3 completed in 15.79s.
+
+================================================================================
+Stage 4/4: branch intersection
+================================================================================
+================================================================================
+SYMBOLIC SUBSPECIFICATION INTERSECTION
+================================================================================
+
+Overall status: PASS
+Scope: MAIN | at-most-2 link failures
+Intersected branches: 11 | final fields: 29 | final lines: 14
+Semantics: per-config-owner conjunction of every branch-local symbolic subspecification
+
+Per-router results:
+  a: fields 4 (4 constrained) | lines 3 (3 constrained)
+  b: fields 7 (7 constrained) | lines 4 (4 constrained)
+  d: fields 0 (0 constrained) | lines 0 (0 constrained) | no owned configuration targets
+  s: fields 10 (9 constrained) | lines 4 (3 constrained)
+  x: fields 8 (7 constrained) | lines 3 (2 constrained)
+
+Exact formulas are stored in the per-router field/line reports.
+Every final formula retains its contributing branch formulas in JSON.
+
+All branch subspecifications were intersected exactly. ✓
+Summary: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/final_subspecs.txt
+Full details: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/final_subspecs.json
+Per-router final outputs:
+  a: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/a/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/a/line_level_subspecs.txt
+  b: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/b/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/b/line_level_subspecs.txt
+  d: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/d/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/d/line_level_subspecs.txt
+  s: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/s/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/s/line_level_subspecs.txt
+  x: /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/x/field_level_subspecs.txt | /Users/linyaxuan/codes/Traffic/batfish_read/auto_traffic_symbolic/runs/q2_encoded_fields_20261214/work/4_final_subspecs/x/line_level_subspecs.txt
+Stage 4 completed in 1.44s.
+
+================================================================================
+Symbolic pipeline completed successfully in 19.38s.
+================================================================================
