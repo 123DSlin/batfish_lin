@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "branch_count": 11,
+  "equivalent_contract_comparisons": 378,
+  "serial_api": "PASS",
+  "parallel_cli": "PASS",
+  "report_readers": "PASS",
+  "stage4_consumer": "PASS",
+  "final_contract_equivalences": 43,
+  "final_fields": 29,
+  "final_lines": 14
+}

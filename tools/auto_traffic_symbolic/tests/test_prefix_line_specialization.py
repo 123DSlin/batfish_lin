@@ -1,6 +1,7 @@
 """SpecLens line-to-field specialization must preserve the full covering region."""
 from importlib import import_module
 import ipaddress
+import json
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -31,6 +32,7 @@ class PrefixLineSpecializationTest(unittest.TestCase):
                   f'(assert (<= {BASE}__prefix_range_start 32))',
                   f'(assert (>= {BASE}__prefix_range_end 32))']
         self.doc = m._SmtDocument.parse('\n'.join(forms))
+        self.forms = forms
         _, self.pair = next(t for t in m._field_targets(self.doc.config_pins) if t[0].endswith('__ip'))
         self.engine = m.SymbolicSubspecifier.__new__(m.SymbolicSubspecifier)
         self.engine.solver = SmtSolver()
@@ -41,7 +43,7 @@ class PrefixLineSpecializationTest(unittest.TestCase):
             pins=self.doc.config_pins, constraint=self.cover + f' AND {BASE}__action AND {BASE}__enable')
 
     def test_joint_pair_keeps_all_33_canonical_covering_prefixes(self):
-        candidate = self.engine._specialize_line_target(self.doc, self.pair, self.problem, self.line)
+        candidate = self.engine._specialize_line_target(self.doc, self.problem, self.line)
         self.assertIsNotNone(candidate)
         self.assertTrue(self.engine._is_exact_projection(self.doc, self.problem, candidate))
         for length in range(33):
@@ -53,17 +55,17 @@ class PrefixLineSpecializationTest(unittest.TestCase):
 
     def test_overly_strict_original_equalities_are_rejected(self):
         self.line.constraint = f'(= {BASE}__ip #x05050505) AND (= {BASE}__mask #xffffffff)'
-        self.assertIsNone(self.engine._specialize_line_target(self.doc, self.pair, self.problem, self.line))
+        self.assertIsNone(self.engine._specialize_line_target(self.doc, self.problem, self.line))
 
     def test_overly_broad_line_result_is_rejected(self):
         self.line.constraint = 'true'
-        self.assertIsNone(self.engine._specialize_line_target(self.doc, self.pair, self.problem, self.line))
+        self.assertIsNone(self.engine._specialize_line_target(self.doc, self.problem, self.line))
 
     def test_sibling_length_is_fixed_when_specializing_ge(self):
         pins = tuple(p for p in self.doc.config_pins if p.name.endswith('__prefix_range_start'))
         problem = self.doc.quantified_projection(pins, '5.5.5.5/32')
         self.line.constraint = self.cover + f' AND (>= {BASE}__prefix_range_start {BASE}__length) AND (<= {BASE}__prefix_range_start 32)'
-        candidate = self.engine._specialize_line_target(self.doc, pins, problem, self.line)
+        candidate = self.engine._specialize_line_target(self.doc, problem, self.line)
         self.assertIsNotNone(candidate)
         self.assertFalse(self.engine.solver.satisfiable(self.doc, candidate + f' AND (= {pins[0].name} 24)'))
 
@@ -106,6 +108,64 @@ class PrefixLineSpecializationTest(unittest.TestCase):
                 result = self.engine._project_branch({'scope': {'k': 2}}, branch)
             self.assertEqual([call.kwargs['level'] for call in project.call_args_list], ['line', 'field'])
             self.assertEqual(result.errors, ('line failed',))
+
+    def test_non_host_destination_requires_covering_the_entire_network(self):
+        problem = self.doc.quantified_projection(self.pair, '5.5.5.0/24')
+        self.assertTrue(problem.destination_quantified)
+        self.line.constraint = (f'(= (bvand #x05050500 {BASE}__mask) (bvand {BASE}__ip {BASE}__mask))'
+                                f' AND (= (bvand #x000000ff {BASE}__mask) #x00000000)')
+        candidate = self.engine._specialize_line_target(self.doc, problem, self.line)
+        self.assertIsNotNone(candidate)
+        for ip, mask, expected in [('#x05050000', '#xffff0000', True),
+                                   ('#x05050500', '#xffffff00', True),
+                                   ('#x05050500', '#xffffff80', False)]:
+            self.assertEqual(self.engine.solver.satisfiable(self.doc, candidate +
+                f' AND (= {BASE}__ip {ip}) AND (= {BASE}__mask {mask})'), expected)
+
+    def test_symbolic_failure_is_universal_and_not_a_single_witness(self):
+        forms = [f.replace(f'(assert {self.match})', f'(assert (=> |LINK-UP-x_y| {self.match}))') for f in self.forms]
+        doc = m._SmtDocument.parse('(declare-fun |LINK-UP-x_y| () Bool)\n' + '\n'.join(forms))
+        problem = doc.quantified_projection(self.pair, '5.5.5.5/32')
+        self.assertIn('|LINK-UP-x_y|', problem.universal_names)
+        candidate = self.engine._specialize_line_target(doc, problem, self.line)
+        self.assertIsNotNone(candidate)
+        self.line.constraint = 'true'
+        self.assertIsNone(self.engine._specialize_line_target(doc, problem, self.line))
+
+    def test_boolean_field_uses_ordinary_upstream_provenance(self):
+        pins = tuple(p for p in self.doc.config_pins if p.name.endswith('__action'))
+        result, method, _, audit = self.engine._project(self.doc, pins, device='x',
+            destination='5.5.5.5/32', identifier=pins[0].name, level='field', is_pair=False,
+            line_target=self.line)
+        self.assertEqual(method, 'symbolic-line-specialization')
+        self.assertTrue(audit['line_specialization']['upstream'].endswith('_compute_subspec_field_level_from_line_level'))
+        self.assertFalse(self.engine.solver.satisfiable(self.doc, result + f' AND (not {pins[0].name})'))
+
+    def test_internal_symbols_in_parent_line_are_rejected_before_solving(self):
+        self.line.constraint += ' AND (= |0_dst-ip| #x05050505)'
+        with patch.object(self.engine, '_is_exact_projection', side_effect=AssertionError('unexpected solve')):
+            self.assertIsNone(self.engine._specialize_line_target(self.doc, self.problem, self.line))
+
+    def test_missing_joint_target_in_parent_is_rejected(self):
+        self.line.pins = tuple(p for p in self.line.pins if not p.name.endswith('__mask'))
+        self.assertIsNone(self.engine._specialize_line_target(self.doc, self.problem, self.line))
+
+    def test_unknown_equivalence_cannot_accept_a_line_candidate(self):
+        with patch.object(self.engine.solver, 'equivalent', return_value=(False, 0.0)):
+            self.assertIsNone(self.engine._specialize_line_target(self.doc, self.problem, self.line))
+
+    def test_failed_or_filtered_consistency_gate_cannot_publish_stage3(self):
+        for status, mode in [('FAIL', 'global'), ('PASS', 'debug')]:
+            with self.subTest(status=status, mode=mode), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                self.engine.report_path = root/'consistency_report.json'
+                self.engine.report_path.write_text(json.dumps(dict(
+                    schema_name='tolerance-symbolic-consistency-report', status=status,
+                    scope=dict(mode=mode, plane='MAIN', k=2))))
+                with patch.object(self.engine.solver, '_invoke', side_effect=AssertionError('gate bypassed')):
+                    with self.assertRaises(SubspecificationError):
+                        self.engine.run(output_directory=root/'output')
+                self.assertFalse((root/'output').exists())
 
 
 if __name__ == '__main__':

@@ -390,6 +390,13 @@ class SubspecificationReport:
 class _SmtDocument(_SharedSmtDocument):
     """Stage-3 view over the shared parsed SMT seed."""
 
+    def fixed_config_values(self, target_names: frozenset[str]) -> dict[str, object]:
+        """Concrete sibling values shared by direct and line-derived projections."""
+        return {
+            pin.name: parse_smt2_sexpr(tokenize_smt2_sexpr(pin.original_value))
+            for pin in self.config_pins if pin.name not in target_names
+        }
+
     def metadata_source(
         self, pins: ConfigPin | tuple[ConfigPin, ...]
     ) -> str:
@@ -496,11 +503,7 @@ class _SmtDocument(_SharedSmtDocument):
             bound_expressions.append(tree[1])
             body.append(tree[1])
 
-        concrete_values = {
-            pin.name: parse_smt2_sexpr(tokenize_smt2_sexpr(pin.original_value))
-            for pin in self.config_pins
-            if pin.name not in target_names
-        }
+        concrete_values = self.fixed_config_values(target_names)
         body = [
             _substitute_symbols(expression, concrete_values)
             for expression in body
@@ -1099,7 +1102,10 @@ class SymbolicSubspecifier:
                         pin.name for pin in line_target.pins
                         if pin.name not in problem.target_names
                     ],
-                    "upstream": "speclens/4_subspec_simplifier.py:_compute_subspec_field_level_pair_from_line_level",
+                    "upstream": "speclens/4_subspec_simplifier.py:" + (
+                        "_compute_subspec_field_level_pair_from_line_level" if is_pair
+                        else "_compute_subspec_field_level_from_line_level"
+                    ),
                     "equivalence_check": "UNSAT",
                 }
             released_indices, _, _ = document._target_dependent_route_snapshots(problem.target_names)
@@ -1135,7 +1141,7 @@ class SymbolicSubspecifier:
 
         if line_target is not None:
             try:
-                candidate = self._specialize_line_target(document, pins, problem, line_target)
+                candidate = self._specialize_line_target(document, problem, line_target)
             except (OSError, SubspecificationError, subprocess.SubprocessError):
                 candidate = None
             if candidate is not None:
@@ -1181,7 +1187,6 @@ class SymbolicSubspecifier:
     def _specialize_line_target(
         self,
         document: _SmtDocument,
-        pins: tuple[ConfigPin, ...],
         problem: _ProjectionProblem,
         line_target: _ProjectedTarget,
     ) -> Optional[str]:
@@ -1194,17 +1199,16 @@ class SymbolicSubspecifier:
         Otherwise retain direct symbolic projection; never pin a vanished target
         to its original value as a fallback.
         """
-        if not problem.target_names.issubset({pin.name for pin in line_target.pins}):
+        line_names = frozenset(pin.name for pin in line_target.pins)
+        if (not problem.target_names.issubset(line_names)
+                or _residual_declared_symbols(line_target.constraint, document.declarations, line_names)):
             return None
-        concrete_values = {
-            pin.name: parse_smt2_sexpr(tokenize_smt2_sexpr(pin.original_value))
-            for pin in document.config_pins if pin.name not in problem.target_names
-        }
         expression = parse_smt2_sexpr(tokenize_smt2_sexpr(
             subspec_string_to_smt2_and(line_target.constraint) or "true"
         ))
         candidate = self.solver.simplify(document, _and_expression([
-            _substitute_symbols(expression, concrete_values), problem.domain_candidate,
+            _substitute_symbols(expression, document.fixed_config_values(problem.target_names)),
+            problem.domain_candidate,
         ]))
         if self._is_exact_projection(document, problem, candidate):
             return candidate

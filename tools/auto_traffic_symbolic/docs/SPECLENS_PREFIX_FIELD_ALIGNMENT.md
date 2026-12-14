@@ -12,6 +12,10 @@ This adapts the upstream line-specialization algorithm rather than replacing the
 
 Accepted specializations record `method=symbolic-line-specialization`, the parent line formula/group, both joint target symbols, and fixed sibling symbols. Other existing derivation methods remain valid for unrestricted domains and direct projections.
 
+Direct projections and line specializations share `_SmtDocument.fixed_config_values` for sibling substitution. A parent line must contain the full field target and be free of model symbols outside its declared line coordinates before specialization. Ordinary-field provenance references the ordinary upstream function; joint IP/mask provenance references the pair function.
+
+`runs/stage3_compatibility_20261214/validate.py` bootstraps its inputs from the recorded Q2 fixture, exercises serial API and parallel CLI output, compares their contracts with the prior version, reads legacy text reports and runs the existing Stage4 consumer. `validation.json` records the results. The focused suite includes non-host destinations, universal failures, Boolean fields, malformed parents, UNKNOWN equivalence, consistency-gate rejection and the earlier pair/fallback cases.
+
 Before changes, snapshot commit `16a9fc83ee` was pushed to the existing `feature/yu-symbolic-route` branch of `123DSlin/batfish_lin`. The independent working directory is `auto_traffic_symbolic`; its versioned snapshot lives at `batfish/tools/auto_traffic_symbolic`.
 
 Q2 validation is under `runs/q2_github_fields_20261214`. Unit tests explicitly reject an overly strict original-IP/mask candidate, reject an overly broad candidate, exercise direct fallback, and check all 33 canonical covering CIDRs. The full-seed audit checks all 14 pair projections and 66 covering witnesses at X/S. Existing baseline contracts are kept under `runs/q2_encoded_fields_20261214` for comparison.
