@@ -17,7 +17,19 @@ from .report import (
     Scope,
     ScopeCheckResult,
 )
-from .seed_builder import SeedBuildError, SeedBuilder
+from .seed_builder import SeedArtifact, SeedBuildError, SeedBuilder
+from utils.util_smt import (
+    parse_smt2_sexpr,
+    serialize_smt2_sexpr,
+    tokenize_smt2_sexpr,
+)
+from utils.util_symbolic import (
+    SmtDocument,
+    SubspecificationError,
+    and_expression,
+    collect_declared_symbols,
+    substitute_symbols,
+)
 
 
 class ConsistencyCheckerError(RuntimeError):
@@ -35,6 +47,7 @@ class ConsistencyChecker:
     _HOSTNAMES_FILE = "0_hostnames.txt"
     _DESTINATIONS_FILE = "0_dst_ips.txt"
     _PLANE = "MAIN"
+    _CHECK_MODES = frozenset({"enumerate", "symbolic", "compare"})
 
     def __init__(
         self,
@@ -84,6 +97,7 @@ class ConsistencyChecker:
         prefix: Optional[str] = None,
         vrf: str = "default",
         output_directory: Optional[Path | str] = None,
+        check_mode: str = "enumerate",
     ) -> ConsistencyReport:
         if k < 0:
             raise ValueError("k must be non-negative")
@@ -93,6 +107,10 @@ class ConsistencyChecker:
             raise ValueError("prefix filter must be non-empty")
         if not vrf:
             raise ValueError("vrf must be non-empty")
+        if check_mode not in self._CHECK_MODES:
+            raise ValueError(
+                f"check_mode must be one of {sorted(self._CHECK_MODES)}, got {check_mode!r}"
+            )
 
         output = (
             Path(output_directory).resolve()
@@ -149,6 +167,7 @@ class ConsistencyChecker:
                     k=k,
                     seeds_directory=seeds_directory,
                     seed_name_counts=seed_name_counts,
+                    check_mode=check_mode,
                 )
                 scope_results.append(scope_result)
                 branch_results.extend(results)
@@ -228,6 +247,7 @@ class ConsistencyChecker:
         k: int,
         seeds_directory: Path,
         seed_name_counts: dict[tuple[str, str], int],
+        check_mode: str = "enumerate",
     ) -> tuple[ScopeCheckResult, tuple[BranchCheckResult, ...]]:
         device_encoding = (
             self.work_directory
@@ -284,6 +304,7 @@ class ConsistencyChecker:
                         k,
                         destination,
                         seed_name,
+                        check_mode=check_mode,
                     )
                 )
 
@@ -324,6 +345,8 @@ class ConsistencyChecker:
         k: int,
         destination: str,
         seed_name: str,
+        *,
+        check_mode: str = "enumerate",
     ) -> BranchCheckResult:
         entry = context.current_entry
         router_directory = seeds_directory / self._file_token(entry.router)
@@ -353,19 +376,47 @@ class ConsistencyChecker:
             {"level": item.level, "code": item.code, "message": item.message}
             for item in artifact.diagnostics
         )
+        if check_mode == "enumerate":
+            status, error_message, unsat_core, extra_diagnostics = (
+                self._check_branch_enumerate(context, artifact, k)
+            )
+        elif check_mode == "symbolic":
+            status, error_message, unsat_core, extra_diagnostics = (
+                self._check_branch_symbolic(artifact, k)
+            )
+        else:
+            status, error_message, unsat_core, extra_diagnostics = (
+                self._check_branch_compare(context, artifact, k)
+            )
+
+        return self._branch_result(
+            context,
+            status=status,
+            destination=destination,
+            seed_file=relative_seed,
+            solver_seconds=time.monotonic() - started,
+            consistency_constraints=len(artifact.constraints),
+            diagnostics=diagnostics + extra_diagnostics,
+            unsat_core=unsat_core,
+            error=error_message,
+        )
+
+    def _check_branch_enumerate(
+        self,
+        context: BranchContext,
+        artifact: SeedArtifact,
+        k: int,
+    ) -> tuple[str, Optional[str], tuple[str, ...], tuple[dict[str, str], ...]]:
+        entry = context.current_entry
         assignments = self.seed_builder.guard_encoder.satisfying_failure_assignments(
             entry.selection_guard, k
         )
         if not assignments:
-            return self._branch_result(
-                context,
-                status="ERROR",
-                destination=destination,
-                seed_file=relative_seed,
-                solver_seconds=time.monotonic() - started,
-                consistency_constraints=len(artifact.constraints),
-                diagnostics=diagnostics,
-                error="eligible branch has no concrete failure assignment",
+            return (
+                "ERROR",
+                "eligible branch has no concrete failure assignment",
+                (),
+                (),
             )
 
         status = "SAT"
@@ -397,7 +448,7 @@ class ConsistencyChecker:
                 )
             break
 
-        diagnostics = diagnostics + (
+        extra = (
             {
                 "level": "INFO",
                 "code": "P2_FAILURE_ASSIGNMENTS_CHECKED",
@@ -407,18 +458,295 @@ class ConsistencyChecker:
                 ),
             },
         )
+        return status, error_message, unsat_core, extra
 
-        return self._branch_result(
-            context,
-            status=status,
-            destination=destination,
-            seed_file=relative_seed,
-            solver_seconds=time.monotonic() - started,
-            consistency_constraints=len(artifact.constraints),
-            diagnostics=diagnostics,
-            unsat_core=unsat_core,
-            error=error_message,
+    def _check_branch_symbolic(
+        self,
+        artifact: SeedArtifact,
+        k: int,
+    ) -> tuple[str, Optional[str], tuple[str, ...], tuple[dict[str, str], ...]]:
+        """Prove forall F. (guard(F) and budget_k(F)) => exists state. Seed(F, state)
+        via a single symbolic counterexample query without enumerating concrete failures.
+        """
+        try:
+            doc = SmtDocument.parse(artifact.text)
+        except (SubspecificationError, ValueError) as error:
+            return "ERROR", f"symbolic consistency parse failed: {error}", (), ()
+
+        guards = [
+            expr
+            for expr, name in zip(doc.assertions, doc.assertion_names)
+            if name is not None and name.endswith("_selection_guard")
+        ]
+        budgets = [
+            expr
+            for expr, name in zip(doc.assertions, doc.assertion_names)
+            if name is not None and "_at_most_" in name
+        ]
+        if len(guards) != 1 or len(budgets) != 1:
+            return (
+                "ERROR",
+                "symbolic consistency requires exactly one selection guard and one at-most-k budget",
+                (),
+                (),
+            )
+        guard_expr = guards[0]
+
+        pin_indices = {pin.assertion_index for pin in doc.config_pins}
+        concrete_values = {
+            pin.name: parse_smt2_sexpr(tokenize_smt2_sexpr(pin.original_value))
+            for pin in doc.config_pins
+        }
+        raw_body = [
+            substitute_symbols(expr, concrete_values)
+            for idx, (expr, name) in enumerate(zip(doc.assertions, doc.assertion_names))
+            if idx not in pin_indices
+            and not (
+                name is not None
+                and (name.endswith("_selection_guard") or "_at_most_" in name)
+            )
+        ]
+        body = self._substitute_failed_edge_bridges(doc, raw_body)
+
+        guard_encoder = self.seed_builder.guard_encoder
+        all_f_symbols = {
+            guard_encoder.symbol(var.variable_id) for var in guard_encoder.variables
+        }
+        used_symbols = collect_declared_symbols(guard_expr, doc.declarations) | collect_declared_symbols(
+            and_expression(body), doc.declarations
         )
+        relevant_vars = tuple(
+            var
+            for var in guard_encoder.variables
+            if guard_encoder.symbol(var.variable_id) in used_symbols
+        )
+        relevant_f_symbols = {
+            guard_encoder.symbol(var.variable_id) for var in relevant_vars
+        }
+        if not relevant_vars:
+            reduced_budget: object = "true"
+        else:
+            terms = " ".join(guard_encoder.failure_term(var) for var in relevant_vars)
+            reduced_budget = parse_smt2_sexpr(
+                tokenize_smt2_sexpr(f"(<= (+ {terms}) {k})")
+            )
+
+        body_symbols = collect_declared_symbols(and_expression(body), doc.declarations)
+        existential_vars = sorted(body_symbols - all_f_symbols)
+        consequent: object = (
+            ["exists", doc.quantifier_bindings(existential_vars), and_expression(body)]
+            if existential_vars
+            else and_expression(body)
+        )
+        counterexample = ["and", guard_expr, reduced_budget, ["not", consequent]]
+        query = doc.query(
+            f"(assert {serialize_smt2_sexpr(counterexample)})",
+            "(check-sat-using (then simplify qe-light qe smt))",
+        )
+        z3_status, output = self._run_z3(query)
+        diag = {
+            "level": "INFO",
+            "code": "P2_SYMBOLIC_CHECK",
+            "message": (
+                f"symbolic consistency query (relevant_links={len(relevant_vars)}/"
+                f"{len(guard_encoder.variables)}, existential_vars={len(existential_vars)})"
+            ),
+        }
+        if z3_status == "UNSAT":
+            return "SAT", None, (), (diag,)
+        if z3_status == "TIMEOUT":
+            return (
+                "TIMEOUT",
+                f"Z3 exceeded {self.timeout_seconds:g}s timeout during symbolic consistency check",
+                (),
+                (diag,),
+            )
+        if z3_status == "UNKNOWN":
+            return (
+                "UNKNOWN",
+                "Z3 returned unknown during symbolic consistency check",
+                (),
+                (diag,),
+            )
+        if z3_status != "SAT":
+            return "ERROR", f"Z3 failed during symbolic consistency check: {output}", (), (diag,)
+
+        # A counterexample failure assignment exists; extract concrete failing links
+        # and confirm UNSAT + unsat core on the original un-substituted seed.
+        failed = self._extract_counterexample_failures(
+            doc, counterexample, relevant_vars
+        )
+        if failed is None:
+            return (
+                "UNSAT",
+                "symbolic consistency found an inconsistent failure assignment (model extraction failed)",
+                (),
+                (diag,),
+            )
+        failure_label = ", ".join(sorted(failed)) or "none"
+        scenario_text = self._pin_failure_assignment(artifact.text, failed)
+        confirm_status, confirm_out = self._run_z3(scenario_text)
+        if confirm_status != "UNSAT":
+            return (
+                "ERROR",
+                f"symbolic counterexample {failure_label} was not UNSAT in original seed "
+                f"(got {confirm_status}: {confirm_out})",
+                (),
+                (diag,),
+            )
+        unsat_core = self._get_unsat_core(scenario_text)
+        return (
+            "UNSAT",
+            f"inconsistent failure assignment: {failure_label}",
+            unsat_core,
+            (diag,),
+        )
+
+    def _check_branch_compare(
+        self,
+        context: BranchContext,
+        artifact: SeedArtifact,
+        k: int,
+    ) -> tuple[str, Optional[str], tuple[str, ...], tuple[dict[str, str], ...]]:
+        t0 = time.monotonic()
+        enum_status, enum_error, enum_core, enum_diags = self._check_branch_enumerate(
+            context, artifact, k
+        )
+        enum_seconds = time.monotonic() - t0
+
+        t1 = time.monotonic()
+        sym_status, sym_error, sym_core, sym_diags = self._check_branch_symbolic(
+            artifact, k
+        )
+        sym_seconds = time.monotonic() - t1
+
+        speedup = (enum_seconds / sym_seconds) if sym_seconds > 0 else float("inf")
+        agreed = enum_status == sym_status
+        compare_diag = {
+            "level": "INFO" if agreed else "ERROR",
+            "code": "P2_MODE_COMPARISON",
+            "message": (
+                f"enumerate={enum_status} ({enum_seconds:.4f}s) vs "
+                f"symbolic={sym_status} ({sym_seconds:.4f}s) | "
+                f"agreed={agreed} | speedup={speedup:.2f}x"
+            ),
+        }
+        all_diags = enum_diags + sym_diags + (compare_diag,)
+        if not agreed:
+            return (
+                "ERROR",
+                f"SOUNDNESS_MISMATCH: enumerate={enum_status} vs symbolic={sym_status} "
+                f"(enum_error={enum_error!r}, sym_error={sym_error!r})",
+                enum_core or sym_core,
+                all_diags,
+            )
+        return enum_status, enum_error or sym_error, enum_core or sym_core, all_diags
+
+    def _substitute_failed_edge_bridges(
+        self, doc: SmtDocument, body: list[object]
+    ) -> list[object]:
+        """Replace 0-1 bounded 0_FAILED-EDGE_* Int variables with exact Bool bridges."""
+        guard_encoder = self.seed_builder.guard_encoder
+        f_symbols = {
+            guard_encoder.symbol(var.variable_id) for var in guard_encoder.variables
+        }
+
+        def top_atoms(expr: object):
+            if isinstance(expr, list) and expr and expr[0] == "and":
+                for child in expr[1:]:
+                    yield from top_atoms(child)
+            else:
+                yield expr
+
+        atoms = [atom for expr in body for atom in top_atoms(expr)]
+        atom_texts = {serialize_smt2_sexpr(atom) for atom in atoms}
+        aliases: dict[str, object] = {}
+        for atom in atoms:
+            if not (isinstance(atom, list) and len(atom) == 3 and atom[0] == "="):
+                continue
+            flag, rhs = atom[1], atom[2]
+            if not (isinstance(flag, str) and flag in f_symbols):
+                continue
+            is_up_bridge = (
+                isinstance(rhs, list)
+                and len(rhs) == 3
+                and rhs[0] == "="
+                and rhs[2] == "0"
+            )
+            is_down_bridge = (
+                isinstance(rhs, list)
+                and len(rhs) == 2
+                and rhs[0] == "not"
+                and isinstance(rhs[1], list)
+                and len(rhs[1]) == 3
+                and rhs[1][0] == "="
+                and rhs[1][2] == "0"
+            )
+            if not (is_up_bridge or is_down_bridge):
+                continue
+            integer = rhs[1] if is_up_bridge else rhs[1][1]
+            if (
+                isinstance(integer, str)
+                and integer.startswith("|0_FAILED-EDGE_")
+                and doc.declarations.get(integer) == "Int"
+                and f"(>= {integer} 0)" in atom_texts
+                and f"(<= {integer} 1)" in atom_texts
+            ):
+                aliases[integer] = (
+                    ["ite", flag, "0", "1"] if is_up_bridge else ["ite", flag, "1", "0"]
+                )
+        if not aliases:
+            return body
+        return [substitute_symbols(expr, aliases) for expr in body]
+
+    def _extract_counterexample_failures(
+        self,
+        doc: SmtDocument,
+        counterexample: object,
+        relevant_vars: tuple[object, ...],
+    ) -> Optional[frozenset[str]]:
+        """Query Z3 for a concrete failing link set from a SAT counterexample."""
+        if not relevant_vars:
+            return frozenset()
+        guard_encoder = self.seed_builder.guard_encoder
+        symbols = [guard_encoder.symbol(var.variable_id) for var in relevant_vars]
+        query = doc.query(
+            f"(assert {serialize_smt2_sexpr(counterexample)})",
+            "(check-sat-using (then simplify qe-light qe smt))",
+            f"(get-value ({' '.join(symbols)}))",
+        )
+        status, output = self._run_z3(query)
+        if status != "SAT":
+            return None
+        lines = [line.strip() for line in output.splitlines() if line.strip()]
+        value_lines = [line for line in lines if line.lower() != "sat"]
+        if not value_lines:
+            return None
+        try:
+            parsed = parse_smt2_sexpr(tokenize_smt2_sexpr(" ".join(value_lines)))
+        except ValueError:
+            return None
+        if not isinstance(parsed, list):
+            return None
+        assignments: dict[str, bool] = {}
+        for item in parsed:
+            if (
+                isinstance(item, list)
+                and len(item) == 2
+                and isinstance(item[0], str)
+                and item[1] in {"true", "false"}
+            ):
+                assignments[item[0]] = item[1] == "true"
+        failed: set[str] = set()
+        for var in relevant_vars:
+            sym = guard_encoder.symbol(var.variable_id)
+            if sym not in assignments:
+                return None
+            val = assignments[sym]
+            is_failed = (not val) if var.polarity == "UP" else val
+            if is_failed:
+                failed.add(var.variable_id)
+        return frozenset(failed)
 
     def _pin_failure_assignment(
         self, seed_text: str, failed_variables: frozenset[str]

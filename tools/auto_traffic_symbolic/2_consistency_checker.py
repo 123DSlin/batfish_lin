@@ -25,6 +25,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--z3", type=Path)
     parser.add_argument("--timeout", type=float, default=30.0)
+    parser.add_argument(
+        "--mode",
+        choices=("enumerate", "symbolic", "compare"),
+        default="enumerate",
+        help=(
+            "consistency check method: 'enumerate' (original per-failure SAT), "
+            "'symbolic' (single quantified counterexample query), or "
+            "'compare' (run both to verify soundness agreement and compare timing)"
+        ),
+    )
     return parser.parse_args()
 
 
@@ -42,6 +52,7 @@ def main() -> int:
             prefix=args.prefix,
             vrf=args.vrf,
             output_directory=args.output,
+            check_mode=args.mode,
         )
     except (ConsistencyCheckerError, OSError, ValueError) as error:
         print(f"Consistency checker initialization failed: {error}", file=sys.stderr)
@@ -53,6 +64,12 @@ def main() -> int:
         else args.work_directory.resolve() / "2_consistency_check"
     )
     print(report.to_readable_text(), end="")
+    if args.mode == "compare":
+        print("Mode comparison (enumerate vs symbolic):")
+        for branch in report.branches:
+            for diag in branch.diagnostics:
+                if diag.get("code") == "P2_MODE_COMPARISON":
+                    print(f"  {branch.router:<8} {branch.seed_file}: {diag['message']}")
     print(f"Summary: {output / 'consistency_report.txt'}")
     print(f"Full details: {output / 'consistency_report.json'}")
     return 0 if report.status == "PASS" else 1

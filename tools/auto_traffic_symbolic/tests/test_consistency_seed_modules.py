@@ -637,6 +637,75 @@ class FormalConsistencyCheckerTest(unittest.TestCase):
             self.assertEqual(report.checked_branches, 0)
             self.assertTrue(report.errors)
 
+    def test_symbolic_and_compare_modes_agree_on_global_scope(self) -> None:
+        checker = ConsistencyChecker(WORK_DIRECTORY, z3_path=self.z3)
+        with tempfile.TemporaryDirectory() as temporary:
+            report = checker.run(
+                k=1,
+                output_directory=temporary,
+                check_mode="compare",
+            )
+            self.assertEqual(report.status, "PASS")
+            self.assertEqual(report.sat_branches, report.eligible_branches)
+            for branch in report.branches:
+                compare_diags = [
+                    d for d in branch.diagnostics if d.get("code") == "P2_MODE_COMPARISON"
+                ]
+                self.assertEqual(len(compare_diags), 1)
+                self.assertIn("agreed=True", compare_diags[0]["message"])
+
+    def test_symbolic_mode_detects_inconsistent_failure_assignment_and_extracts_unsat_core(
+        self,
+    ) -> None:
+        checker = ConsistencyChecker(WORK_DIRECTORY, z3_path=self.z3)
+        context = next(
+            item
+            for item in checker.rib.forwarding_branch_contexts(
+                router="r4",
+                vrf="default",
+                destination="10.0.0.0/24",
+                k=1,
+            )
+            if item.current_entry.selected_peer == "r2"
+        )
+        device_encoding = (
+            WORK_DIRECTORY
+            / "1_sliced_device_smt_encoding"
+            / "sliced_r4_smt_encoding.smt2"
+        )
+        artifact = checker.seed_builder.build(
+            context, device_encoding, k=1, destination="10.0.0.0/24"
+        )
+        # Inject an extra constraint forbidding r1_r3 from failing even though
+        # the branch guard allows r1_r3 to fail under k=1.
+        marker = "\n; Consistency query\n(check-sat)\n"
+        broken_text = artifact.text.replace(
+            marker,
+            "\n(assert (! |LINK-UP-r1_r3| :named forced_r1_r3_up))\n" + marker,
+            1,
+        )
+        from dataclasses import replace
+
+        broken_artifact = replace(artifact, text=broken_text)
+        enum_status, enum_err, enum_core, _ = checker._check_branch_enumerate(
+            context, broken_artifact, 1
+        )
+        sym_status, sym_err, sym_core, _ = checker._check_branch_symbolic(
+            broken_artifact, 1
+        )
+        self.assertEqual(enum_status, "UNSAT")
+        self.assertEqual(sym_status, "UNSAT")
+        self.assertIn("r1_r3", enum_err or "")
+        self.assertIn("r1_r3", sym_err or "")
+        self.assertIn("forced_r1_r3_up", enum_core)
+        self.assertIn("forced_r1_r3_up", sym_core)
+
+    def test_invalid_check_mode_raises_value_error(self) -> None:
+        checker = ConsistencyChecker(WORK_DIRECTORY, z3_path=self.z3)
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaises(ValueError):
+                checker.run(k=1, output_directory=temporary, check_mode="bogus")
+
 
 if __name__ == "__main__":
     unittest.main()

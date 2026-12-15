@@ -2,6 +2,17 @@
 
 本文件从本目录建立时开始维护。以后每次修改完成，以及每次 commit / push，都追加记录：日期、目的、变更文件、验证结果、提交与推送状态。未发生的操作明确标记，不将本地修改描述为已推送。
 
+## 2026-12-15 — Stage2 新增符号一致性模式与对比模式
+
+- 目的：保留原 Stage 2 逐故障枚举模式（`enumerate`，默认不变），同时新增纯符号反例查询模式（`symbolic`）与双模式对比模式（`compare`），支持 soundness 一致性校验与耗时对比。
+- 变更文件：`consistency/checker.py`、`2_consistency_checker.py`、`tests/test_consistency_seed_modules.py`、`RECORD.md`。
+- 实现要点：`symbolic` 模式对常量配置与 `0_FAILED-EDGE_*` 桥接做代入，并精确裁剪无关远端链路，构造单次符号反例查询 `guard(F) ∧ budget_k(F_rel) ∧ ¬(∃state. Body)`；若返回 `sat`，提取反例故障并回原 seed 复核 `UNSAT` 与 `unsat_core`。`compare` 模式同时运行两种方式，若结论分歧立即 fail-closed 报错 `SOUNDNESS_MISMATCH`。
+- 验证结果：
+  - `tests/test_consistency_seed_modules.py` 全部 28 项测试通过（含全局 `compare`、注入矛盾故障的 `UNSAT`/`unsat_core` 一致性及非法 mode 校验）。
+  - Q2（`runs/q2_github_fields_20261214/work`，`k=2`，11 分支）：11/11 `agreed=True`，总耗时 `enumerate` 2.101s vs `symbolic` 1.528s（整体 1.38x，覆盖全故障的 `s` 分支 4.48x）。
+  - `symbolic_output_0010`（`k=1`，`/24` 网段，7 分支）：7/7 `agreed=True`，其中 `r1` 因存在 32 位 BitVec `0_dst-ip` 触发 `qe` 较慢（0.071s vs 12.268s），验证了保留双模式的价值。
+- 提交与推送状态：仅同步 `tools/auto_traffic_symbolic`，不混入仓库其他未提交修改；本条记录随代码提交，推送结果以远端 `origin/feature/yu-symbolic-route` 为准。
+
 ## 2026-12-14 — Stage3 基础兼容性与实现清理
 
 - 提取 `_SmtDocument.fixed_config_values`，让完整分支投影和整行到字段特化复用同一套固定配置代入，删除特化函数未使用的 pins 参数。
