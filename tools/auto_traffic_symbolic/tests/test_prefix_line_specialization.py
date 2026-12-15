@@ -167,6 +167,46 @@ class PrefixLineSpecializationTest(unittest.TestCase):
                         self.engine.run(output_directory=root/'output')
                 self.assertFalse((root/'output').exists())
 
+    def test_boolean_policy_switch_releases_only_current_device_route_snapshots(self):
+        seed = """
+(declare-fun Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable () Bool)
+(declare-fun Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost () Int)
+(declare-fun |0_b_OVERALL_BEST_None_permitted| () Bool)
+(declare-fun |0_b_OVERALL_BEST_None_metric| () Int)
+(declare-fun |0_b_BGP_IMPORT_eth0_permitted| () Bool)
+(declare-fun |0_b_BGP_IMPORT_eth0_metric| () Int)
+(declare-fun |0_s_OVERALL_BEST_None_metric| () Int)
+(declare-fun |LINK-UP-b_s| () Bool)
+(assert (= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable true))
+(assert (= Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost 1))
+(assert (= |0_b_BGP_IMPORT_eth0_metric|
+           (+ |0_s_OVERALL_BEST_None_metric|
+              (ite Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable
+                   Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_cost
+                   0))))
+(assert (= |0_b_OVERALL_BEST_None_metric| |0_b_BGP_IMPORT_eth0_metric|))
+(assert (! |LINK-UP-b_s| :named branch_x_selection_guard))
+(assert (! (<= (ite (not |LINK-UP-b_s|) 1 0) 1) :named branch_x_at_most_1_failures))
+(assert (! (= |0_b_OVERALL_BEST_None_permitted| true) :named branch_x_current_best_permitted))
+(assert (! (= |0_b_OVERALL_BEST_None_metric| 2) :named branch_x_current_best_metric))
+(assert (! (= |0_b_BGP_IMPORT_eth0_permitted| true) :named branch_x_selected_import_permitted))
+(assert (! (= |0_b_BGP_IMPORT_eth0_metric| 2) :named branch_x_selected_import_metric))
+(assert (! (= |0_s_OVERALL_BEST_None_metric| 1) :named branch_x_selected_peer_s_predecessor_candidate_0_metric))
+"""
+        doc = m._SmtDocument.parse(seed)
+        target = 'Config_b_RoutingPolicy_FROM_S__Seq10__Line2__prepend_aspath_enable'
+        _, released_names, _ = doc._target_dependent_route_snapshots(frozenset({target}))
+        self.assertEqual(
+            released_names,
+            ('branch_x_current_best_metric', 'branch_x_selected_import_metric'),
+        )
+        pin = next(p for p in doc.config_pins if p.name == target)
+        constraint, _, _, _ = self.engine._project(
+            doc, (pin,), device='b', destination='5.5.5.5/32',
+            identifier=target, level='field', is_pair=False,
+        )
+        self.assertEqual(constraint, 'true')
+
 
 if __name__ == '__main__':
     unittest.main()

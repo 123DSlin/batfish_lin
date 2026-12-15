@@ -2,6 +2,17 @@
 
 本文件从本目录建立时开始维护。以后每次修改完成，以及每次 commit / push，都追加记录：日期、目的、变更文件、验证结果、提交与推送状态。未发生的操作明确标记，不将本地修改描述为已推送。
 
+## 2026-12-15 — 新增 Stage4_plus 优先级子规约脚本并修复 Stage3 快照释放与区间化简
+
+- 目的：
+  1. 新增 `4_plus_priority_subspecs.py` 与 `forwarding/priority_subspecs.py`，按无故障情况下的设备路由优先级（最长前缀 → AD → BGP LP/AS-path/originType/MED/router-id/peer IP）对端到端路径及全网各设备（on-path / off-path）的兼容分支排序，输出 on-path 交集子规约与各设备逐优先级子规约。
+  2. 修复 `3_branch_simplifier.py` 中 `_target_dependent_route_snapshots` 依赖不完整名称白名单导致布尔策略开关（如 `prepend_aspath_enable`、`match_community_list_enable`）与同行 line 子规约自相矛盾、且可能误释放 peer 边界快照的问题；改为基于 `_device_value_dependencies` 数据流仅释放本设备 `_current_best_*` / `_selected_import_*` 观测，同时在 `_proved_readable_value_interval` 纳入目标原值以经 Z3 等价验证折叠整数区间。
+- 变更文件：`3_branch_simplifier.py`、`4_plus_priority_subspecs.py`、`forwarding/priority_subspecs.py`、`tests/test_prefix_line_specialization.py`、`tests/test_priority_subspecs.py`、`RECORD.md`。
+- 验证结果：
+  - 定向测试集（`test_prefix_line_specialization`、`test_singleton_destination`、`test_consistency_seed_modules`、`test_priority_subspecs`）50/50 全部通过。
+  - Q2（`k=2`，`d -> 5.5.5.5/32 -> x`）重跑 Stage 3/4 与优先级脚本：`A.FROM_S__Seq0__Line2__prepend_aspath_enable` 与 line 级一致恢复为 `empty`；`B` 在 `b-s` 上不再误锁死布尔/community 开关，且 `prepend_aspath_cost` 在 `b-s` 为 `(>= ... 0) AND (<= ... 1)`、Stage 4 求交后为 `(= ... 1)`（均通过 Z3 `UNSAT` 等价性校验）。
+- 提交与推送状态：仅同步 `tools/auto_traffic_symbolic`，不混入仓库其他未提交修改；本条记录随代码提交，推送结果以远端 `origin/feature/yu-symbolic-route` 为准。
+
 ## 2026-12-15 — Stage2 新增符号一致性模式与对比模式
 
 - 目的：保留原 Stage 2 逐故障枚举模式（`enumerate`，默认不变），同时新增纯符号反例查询模式（`symbolic`）与双模式对比模式（`compare`），支持 soundness 一致性校验与耗时对比。

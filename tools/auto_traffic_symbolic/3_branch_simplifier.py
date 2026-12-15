@@ -620,17 +620,14 @@ class _SmtDocument(_SharedSmtDocument):
         identity constraints such as ``permitted`` and control forwarding stay.
         """
 
-        value_targets = frozenset(
-            name for name in target_names if _is_route_value_target(name)
-        )
-        if not value_targets:
+        if not target_names:
             return frozenset(), (), ()
 
         dependencies = _device_value_dependencies(
             self.assertions, self.assertion_names, self.declarations
         )
-        dependent = set(value_targets)
-        pending = list(value_targets)
+        dependent = set(target_names)
+        pending = list(target_names)
         while pending:
             source = pending.pop()
             for destination_symbol in dependencies.get(source, ()):
@@ -1420,7 +1417,11 @@ class SymbolicSubspecifier:
         if domain is None:
             return None
         domain_lower, domain_upper = domain
-        thresholds = _strict_lower_thresholds(target_pin, document.config_pins)
+        thresholds = set(_strict_lower_thresholds(target_pin, document.config_pins))
+        try:
+            thresholds.add(int(target_pin.original_value))
+        except ValueError:
+            pass
 
         lower_candidates = {domain_lower}
         upper_candidates = {domain_upper}
@@ -1781,7 +1782,13 @@ def _single_declared_symbol(
 
 
 def _is_route_attribute_snapshot_name(name: str) -> bool:
-    """Recognize value observations added by RouteBinder, not branch identity."""
+    """Recognize current-device value observations added by RouteBinder.
+
+    Peer OVERALL_BEST records (``_selected_peer_`` / ``_remaining_peer_``) are
+    slice boundary inputs and must remain pinned; only current-device route
+    attributes (excluding ``_permitted`` and control forwarding) may be
+    recomputed when data-dependent on the released configuration target.
+    """
 
     if name.endswith("_permitted"):
         return False
@@ -1790,8 +1797,6 @@ def _is_route_attribute_snapshot_name(name: str) -> bool:
         for marker in (
             "_current_best_",
             "_selected_import_",
-            "_selected_peer_",
-            "_remaining_peer_",
         )
     )
 
