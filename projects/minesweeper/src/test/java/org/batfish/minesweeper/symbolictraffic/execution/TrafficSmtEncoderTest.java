@@ -20,6 +20,18 @@ import org.junit.runners.JUnit4;
 public class TrafficSmtEncoderTest {
 
   @Test
+  public void testInclusiveCapacityOperator() {
+    TrafficGraphEdge edge = new TrafficGraphEdge("a_d", "a", "d", "Gi0", "Gi0", 95.0, false);
+    TrafficGraph graph = new TrafficGraph(
+        Arrays.asList("a", "d"), Collections.singletonList(edge), Collections.emptyList(),
+        1, "<=");
+    SymbolicTrafficLoad loads = new SymbolicTrafficLoad();
+    loads.add(edge, new SymbolicTrafficFraction(95.0));
+    assertThat(TrafficSmtEncoder.encodeSymbolic(graph, loads),
+        containsString("(assert (<= load_a_d_a_d 95.0))"));
+  }
+
+  @Test
   public void testEncodeAllUpDeclaresPinnedConfigWeights() {
     TrafficGraphEdge aS = new TrafficGraphEdge("a_s", "s", "a", "Gi0", "Gi0", 95.0, false);
     TrafficGraphEdge aD = new TrafficGraphEdge("a_d", "a", "d", "Gi0", "Gi0", 95.0, false);
@@ -106,5 +118,26 @@ public class TrafficSmtEncoderTest {
     assertThat(weights.size(), equalTo(2));
     assertThat(weights.get("Config_s_SrPolicy_p_Path_upper_weight"), equalTo(50));
     assertThat(weights.get("Config_s_SrPolicy_p_Path_lower_weight"), equalTo(50));
+  }
+
+  @Test
+  public void testToSmtRealSharesStructurallyEqualSubexpressions() {
+    String wa = "Config_s_SrPolicy_p_Path_a_weight";
+    String wb = "Config_s_SrPolicy_p_Path_b_weight";
+    // Distinct object instances representing the exact same quotient wa / (wa + wb).
+    SymbolicTrafficFraction q1 =
+        SymbolicTrafficFraction.weight(wa, 80)
+            .div(SymbolicTrafficFraction.weight(wa, 80).plus(SymbolicTrafficFraction.weight(wb, 20)));
+    SymbolicTrafficFraction q2 =
+        SymbolicTrafficFraction.weight(wa, 80)
+            .div(SymbolicTrafficFraction.weight(wb, 20).plus(SymbolicTrafficFraction.weight(wa, 80)));
+    SymbolicTrafficFraction sum = q1.times(0.5).plus(q2.times(0.5));
+    String smt = sum.toSmtReal();
+    // Structural CSE + commutativity merges q1 and q2 into a single division let-binding.
+    int divCount = 0;
+    for (int idx = 0; (idx = smt.indexOf("(/ ", idx)) >= 0; idx += 3) {
+      divCount++;
+    }
+    assertThat(divCount, equalTo(1));
   }
 }

@@ -30,11 +30,14 @@ final class RouteMetricDomain {
     if (environment) {
       return ENVIRONMENT_EXCLUSIVE_UPPER_BOUND;
     }
-    boolean bgpOnlyBest =
+    if (protocol.isBgp() || protocol.isIsis()) {
+      return null;
+    }
+    boolean unboundedBest =
         protocol.isBest()
-            && routerProtocols.contains(Protocol.BGP)
-            && routerProtocols.stream().noneMatch(p -> p.isOspf() || p.isIsis());
-    if (protocol.isBgp() || bgpOnlyBest) {
+            && routerProtocols.stream().noneMatch(Protocol::isOspf)
+            && routerProtocols.stream().anyMatch(p -> p.isBgp() || p.isIsis());
+    if (unboundedBest) {
       return null;
     }
     return LEGACY_EXCLUSIVE_UPPER_BOUND;

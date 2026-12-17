@@ -218,66 +218,124 @@ public class SymbolicTrafficFraction {
     return new TreeSet<>(variables.keySet());
   }
 
-  /** Serialize this expression as an SMT-LIB Real expression. */
+  /** Serialize this expression as an SMT-LIB Real expression with structural CSE. */
   public String toSmtReal() {
-    if (_kind == Kind.CONST || _kind == Kind.GUARD || _kind == Kind.WEIGHT) {
-      return smtNode(new IdentityHashMap<SymbolicTrafficFraction, Integer>());
+    if (_kind == Kind.CONST) {
+      return formatSmtReal(_const);
     }
-    List<SymbolicTrafficFraction> nodes = new ArrayList<>();
-    IdentityHashMap<SymbolicTrafficFraction, Integer> ids = new IdentityHashMap<>();
-    int root = collectExpressionDag(ids, nodes);
+    if (_kind == Kind.GUARD) {
+      return "(ite " + formatAstSmt(_guard.getAst()) + " 1.0 0.0)";
+    }
+    if (_kind == Kind.WEIGHT) {
+      return "(to_real " + _weightVar + ")";
+    }
+    IdentityHashMap<SymbolicTrafficFraction, String> memo = new IdentityHashMap<>();
+    Map<String, Integer> exprToId = new LinkedHashMap<>();
+    List<String> letExprs = new ArrayList<>();
+    String root = collectSmtReal(memo, exprToId, letExprs);
+    if (letExprs.isEmpty()) {
+      return root;
+    }
     StringBuilder out = new StringBuilder();
-    for (int i = 0; i < nodes.size(); i++) {
-      out.append("(let ((tf").append(i).append(' ').append(nodes.get(i).smtNode(ids)).append(")) ");
+    for (int i = 0; i < letExprs.size(); i++) {
+      out.append("(let ((tf").append(i).append(' ').append(letExprs.get(i)).append(")) ");
     }
-    out.append("tf").append(root);
-    for (int i = 0; i < nodes.size(); i++) {
+    out.append(root);
+    for (int i = 0; i < letExprs.size(); i++) {
       out.append(')');
     }
     return out.toString();
   }
 
-  private int collectExpressionDag(
-      IdentityHashMap<SymbolicTrafficFraction, Integer> ids, List<SymbolicTrafficFraction> nodes) {
-    Integer existing = ids.get(this);
+  private String collectSmtReal(
+      IdentityHashMap<SymbolicTrafficFraction, String> memo,
+      Map<String, Integer> exprToId,
+      List<String> letExprs) {
+    String existing = memo.get(this);
     if (existing != null) {
       return existing;
     }
-    if (_left != null) {
-      _left.collectExpressionDag(ids, nodes);
-    }
-    if (_right != null) {
-      _right.collectExpressionDag(ids, nodes);
-    }
-    int id = nodes.size();
-    ids.put(this, id);
-    nodes.add(this);
-    return id;
-  }
-
-  private String smtNode(IdentityHashMap<SymbolicTrafficFraction, Integer> ids) {
+    String result;
     switch (_kind) {
       case CONST:
-        return formatSmtReal(_const);
+        result = formatSmtReal(_const);
+        break;
       case GUARD:
-        return "(ite " + formatAstSmt(_guard.getAst()) + " 1.0 0.0)";
+        result =
+            internSmtExpr(
+                "(ite " + formatAstSmt(_guard.getAst()) + " 1.0 0.0)", exprToId, letExprs);
+        break;
       case WEIGHT:
-        return "(to_real " + _weightVar + ")";
-      case PLUS:
-        return "(+ tf" + ids.get(_left) + " tf" + ids.get(_right) + ")";
-      case TIMES:
-        return "(* tf" + ids.get(_left) + " tf" + ids.get(_right) + ")";
-      case DIV:
-        return "(ite (= tf"
-            + ids.get(_right)
-            + " 0.0) 0.0 (/ tf"
-            + ids.get(_left)
-            + " tf"
-            + ids.get(_right)
-            + "))";
+        result = internSmtExpr("(to_real " + _weightVar + ")", exprToId, letExprs);
+        break;
+      case PLUS: {
+        String left = _left.collectSmtReal(memo, exprToId, letExprs);
+        String right = _right.collectSmtReal(memo, exprToId, letExprs);
+        if ("0.0".equals(left)) {
+          result = right;
+        } else if ("0.0".equals(right)) {
+          result = left;
+        } else {
+          if (left.compareTo(right) > 0) {
+            String tmp = left;
+            left = right;
+            right = tmp;
+          }
+          result = internSmtExpr("(+ " + left + " " + right + ")", exprToId, letExprs);
+        }
+        break;
+      }
+      case TIMES: {
+        String left = _left.collectSmtReal(memo, exprToId, letExprs);
+        String right = _right.collectSmtReal(memo, exprToId, letExprs);
+        if ("0.0".equals(left) || "0.0".equals(right)) {
+          result = "0.0";
+        } else if ("1.0".equals(left)) {
+          result = right;
+        } else if ("1.0".equals(right)) {
+          result = left;
+        } else {
+          if (left.compareTo(right) > 0) {
+            String tmp = left;
+            left = right;
+            right = tmp;
+          }
+          result = internSmtExpr("(* " + left + " " + right + ")", exprToId, letExprs);
+        }
+        break;
+      }
+      case DIV: {
+        String left = _left.collectSmtReal(memo, exprToId, letExprs);
+        String right = _right.collectSmtReal(memo, exprToId, letExprs);
+        if ("0.0".equals(left) || "0.0".equals(right)) {
+          result = "0.0";
+        } else if ("1.0".equals(right)) {
+          result = left;
+        } else {
+          result =
+              internSmtExpr(
+                  "(ite (= " + right + " 0.0) 0.0 (/ " + left + " " + right + "))",
+                  exprToId,
+                  letExprs);
+        }
+        break;
+      }
       default:
         throw new IllegalStateException("unsupported traffic-fraction kind");
     }
+    memo.put(this, result);
+    return result;
+  }
+
+  private static String internSmtExpr(
+      String expr, Map<String, Integer> exprToId, List<String> letExprs) {
+    Integer id = exprToId.get(expr);
+    if (id == null) {
+      id = letExprs.size();
+      exprToId.put(expr, id);
+      letExprs.add(expr);
+    }
+    return "tf" + id;
   }
 
   /** Evaluate with every referenced guard variable set to true (the no-failure assignment). */

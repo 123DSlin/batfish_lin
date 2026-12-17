@@ -109,7 +109,7 @@ public final class TrafficSmtEncoder {
           .append("             ()\n")
           .append("             Real)\n");
       out.append("(assert (= ").append(loadVar).append(' ').append(loadExpr).append("))\n");
-      out.append("(assert (< ")
+      out.append("(assert (").append(graph.getCapacityOperator()).append(' ')
           .append(loadVar)
           .append(' ')
           .append(formatReal(edge.getCapacityGbps()))

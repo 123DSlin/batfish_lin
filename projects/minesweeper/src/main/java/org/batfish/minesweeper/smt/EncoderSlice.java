@@ -1682,22 +1682,35 @@ class EncoderSlice {
           SymbolicRouteBV bestVars = _symbolicDecisions.getBestVars(_optimizations, router, proto);
           assert (bestVars != null);
 
-          if (somePermitted == null) {
-            somePermitted = bestVars.getPermitted();
-          } else {
-            somePermitted = mkOr(somePermitted, bestVars.getPermitted());
+          BoolExpr eligible = bestVars.getPermitted();
+          if (proto.isIsisL2() && getProtocols().get(router).contains(Protocol.ISIS_L1)) {
+            SymbolicRouteBV l1Vars =
+                _symbolicDecisions.getBestVars(_optimizations, router, Protocol.ISIS_L1);
+            if (l1Vars != null) {
+              // Batfish's combined IsisRib prefers L1 over L2 for equally (or more) specific
+              // prefixes before comparing metrics, so a shadowed L2 route must not constrain
+              // OVERALL_BEST's metric.
+              BoolExpr l2ShadowedByL1 =
+                  mkAnd(
+                      l1Vars.getPermitted(),
+                      mkGe(l1Vars.getPrefixLength(), bestVars.getPrefixLength()));
+              eligible = mkAnd(bestVars.getPermitted(), mkNot(l2ShadowedByL1));
+            }
           }
 
-          BoolExpr val =
-              mkAnd(bestVars.getPermitted(), equal(conf, proto, best, bestVars, null, true));
+          if (somePermitted == null) {
+            somePermitted = eligible;
+          } else {
+            somePermitted = mkOr(somePermitted, eligible);
+          }
+
+          BoolExpr val = mkAnd(eligible, equal(conf, proto, best, bestVars, null, true));
           if (acc == null) {
             acc = val;
           } else {
             acc = mkOr(acc, val);
           }
-          add(
-              mkImplies(
-                  bestVars.getPermitted(), greaterOrEqual(conf, proto, best, bestVars, null)));
+          add(mkImplies(eligible, greaterOrEqual(conf, proto, best, bestVars, null)));
         }
 
         if (someProto) {
@@ -1815,9 +1828,6 @@ class EncoderSlice {
             GraphEdge ge = nextHop.getKey();
             BoolExpr isOverallBest = equal(conf, proto, best, bestVars, null, false);
             BoolExpr sends = mkAnd(nextHop.getValue(), isOverallBest);
-            BoolExpr cForward = _symbolicDecisions.getControlForwarding().get(router, ge);
-            assert cForward != null;
-            add(mkImplies(sends, cForward));
             cfExprs.merge(ge, sends, this::mkOr);
           }
           continue;
@@ -1860,11 +1870,7 @@ class EncoderSlice {
 
           BoolExpr sends = mkAnd(canSend, isBest);
 
-          BoolExpr cForward = _symbolicDecisions.getControlForwarding().get(router, ge);
-          assert (cForward != null);
-          add(mkImplies(sends, cForward));
-
-          // record the negation as well
+          // record normal IP forwarding; combined with SR headend/transit below
           cfExprs.merge(ge, sends, (a, b) -> mkOr(a, b));
         }
       }
@@ -1875,12 +1881,21 @@ class EncoderSlice {
         BoolExpr cForward = _symbolicDecisions.getControlForwarding().get(router, ge);
         assert cForward != null;
         BoolExpr normalForwarding = cfExprs.getOrDefault(ge, mkFalse());
-        BoolExpr srActive =
-            _srPolicyEncoding == null ? mkFalse() : _srPolicyEncoding.active(this, router);
-        BoolExpr srForwarding =
-            _srPolicyEncoding == null ? mkFalse() : _srPolicyEncoding.forwarding(this, router, ge);
-        BoolExpr expression =
-            mkOr(mkAnd(srActive, srForwarding), mkAnd(mkNot(srActive), normalForwarding));
+        BoolExpr srHeadendActive =
+            _srPolicyEncoding == null ? mkFalse() : _srPolicyEncoding.headendActive(this, router);
+        BoolExpr srHeadendForwarding =
+            _srPolicyEncoding == null
+                ? mkFalse()
+                : _srPolicyEncoding.headendForwarding(this, router, ge);
+        BoolExpr srTransitForwarding =
+            _srPolicyEncoding == null
+                ? mkFalse()
+                : _srPolicyEncoding.transitForwarding(this, router, ge);
+        BoolExpr ipOrHeadend =
+            mkOr(
+                mkAnd(srHeadendActive, srHeadendForwarding),
+                mkAnd(mkNot(srHeadendActive), normalForwarding));
+        BoolExpr expression = mkOr(ipOrHeadend, srTransitForwarding);
         if (expression.isFalse()) {
           _unusedCfwdWriter.println(cForward);
           add(mkNot(cForward));

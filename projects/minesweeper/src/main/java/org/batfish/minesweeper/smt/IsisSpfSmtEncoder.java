@@ -69,18 +69,40 @@ public final class IsisSpfSmtEncoder {
     }
 
     Map<GraphEdge, BoolExpr> nextHopsToPrefix(EncoderSlice slice, String router, Prefix prefix) {
+      PrefixState l1 =
+          _states
+              .getOrDefault(Protocol.ISIS_L1, Collections.emptyMap())
+              .getOrDefault(prefix, Collections.emptyMap())
+              .get(router);
+      PrefixState l2 =
+          _states
+              .getOrDefault(Protocol.ISIS_L2, Collections.emptyMap())
+              .getOrDefault(prefix, Collections.emptyMap())
+              .get(router);
       Map<GraphEdge, BoolExpr> result = new LinkedHashMap<>();
+      if (l1 != null) {
+        l1._nextHops.forEach((edge, guard) -> result.merge(edge, guard, slice::mkOr));
+      }
+      if (l2 != null) {
+        BoolExpr allowL2 = l1 == null ? slice.mkTrue() : slice.mkNot(l1._reachable);
+        l2._nextHops.forEach(
+            (edge, guard) -> result.merge(edge, slice.mkAnd(allowL2, guard), slice::mkOr));
+      }
+      return result;
+    }
+
+    List<String> routersForPrefix(Prefix prefix) {
+      Set<String> routers = new LinkedHashSet<>();
       for (Protocol protocol : List.of(Protocol.ISIS_L1, Protocol.ISIS_L2)) {
-        PrefixState state =
+        routers.addAll(
             _states
                 .getOrDefault(protocol, Collections.emptyMap())
                 .getOrDefault(prefix, Collections.emptyMap())
-                .get(router);
-        if (state != null) {
-          state._nextHops.forEach((edge, guard) -> result.merge(edge, guard, slice::mkOr));
-        }
+                .keySet());
       }
-      return result;
+      List<String> sorted = new ArrayList<>(routers);
+      Collections.sort(sorted);
+      return sorted;
     }
   }
 
@@ -319,18 +341,19 @@ public final class IsisSpfSmtEncoder {
       BoolExpr transitionOrigin = transition == null ? slice.mkFalse() : transition._reachable;
       ArithExpr distance = distances.get(router);
       ArithExpr rank = ranks.get(router);
-      List<BoolExpr> choices = new ArrayList<>();
+      List<BoolExpr> zeroRankSources = new ArrayList<>();
+      List<BoolExpr> zeroCostHopWitnesses = new ArrayList<>();
+      List<BoolExpr> zeroCostNextHops = new ArrayList<>();
       BoolExpr nativeChoice = slice.mkAnd(nativeOrigin, slice.mkEq(distance, slice.mkInt(0)));
-      choices.add(nativeChoice);
+      zeroRankSources.add(nativeChoice);
       slice.add(slice.mkImplies(nativeOrigin, slice.mkLe(distance, slice.mkInt(0))));
       if (transition != null) {
         BoolExpr transitionChoice =
             slice.mkAnd(transitionOrigin, slice.mkEq(distance, transition._distance));
-        choices.add(transitionChoice);
+        zeroRankSources.add(transitionChoice);
         slice.add(slice.mkImplies(transitionOrigin, slice.mkLe(distance, transition._distance)));
+        slice.add(slice.mkImplies(transitionOrigin, reachable.get(router)));
       }
-      BoolExpr sourceChoice = or(slice, choices);
-      slice.add(slice.mkImplies(sourceChoice, slice.mkEq(rank, slice.mkInt(0))));
 
       Map<GraphEdge, BoolExpr> nextHops = new LinkedHashMap<>();
       for (GraphEdge edge : sortedEdges(slice.getGraph().getEdgeMap().get(router))) {
@@ -340,22 +363,36 @@ public final class IsisSpfSmtEncoder {
         String name = stem + "_ecmp_" + sanitize(edge.getStart().getName());
         BoolExpr nextHop = slice.getCtx().mkBoolConst(name);
         register(slice, nextHop);
-        ArithExpr via =
-            slice.mkSum(
-                cost(slice, router, edge.getStart(), protocol), distances.get(edge.getPeer()));
+        ArithExpr edgeCost = cost(slice, router, edge.getStart(), protocol);
+        ArithExpr via = slice.mkSum(edgeCost, distances.get(edge.getPeer()));
         BoolExpr viable =
             slice.mkAnd(
+                slice.mkNot(nativeOrigin),
                 edgeUp(slice, edge),
                 reachable.get(edge.getPeer()),
                 mayTransit(slice, edge.getPeer(), nativeOrigins, transitions));
-        BoolExpr exact = slice.mkAnd(viable, slice.mkEq(distance, via));
-        slice.add(slice.mkEq(nextHop, exact));
+        BoolExpr exactDistance = slice.mkAnd(viable, slice.mkEq(distance, via));
+        BoolExpr posExact = slice.mkAnd(exactDistance, slice.mkGt(edgeCost, slice.mkInt(0)));
+        BoolExpr zeroExact = slice.mkAnd(exactDistance, slice.mkEq(edgeCost, slice.mkInt(0)));
+        ArithExpr peerRank = ranks.get(edge.getPeer());
+        BoolExpr zeroNextHop = slice.mkAnd(zeroExact, slice.mkGt(rank, peerRank));
+        slice.add(slice.mkEq(nextHop, slice.mkOr(posExact, zeroNextHop)));
         slice.add(slice.mkImplies(viable, slice.mkLe(distance, via)));
-        slice.add(slice.mkImplies(nextHop, slice.mkGt(rank, ranks.get(edge.getPeer()))));
-        choices.add(nextHop);
+        slice.add(slice.mkImplies(viable, reachable.get(router)));
+        slice.add(slice.mkImplies(zeroExact, slice.mkLe(rank, slice.mkSum(peerRank, slice.mkInt(1)))));
+        zeroRankSources.add(posExact);
+        zeroCostNextHops.add(zeroNextHop);
+        zeroCostHopWitnesses.add(
+            slice.mkAnd(zeroExact, slice.mkEq(rank, slice.mkSum(peerRank, slice.mkInt(1)))));
         nextHops.put(edge, nextHop);
       }
-      BoolExpr anyChoice = or(slice, choices);
+      BoolExpr hasZeroRankSource = or(slice, zeroRankSources);
+      slice.add(slice.mkImplies(hasZeroRankSource, slice.mkEq(rank, slice.mkInt(0))));
+      slice.add(
+          slice.mkImplies(
+              slice.mkAnd(reachable.get(router), slice.mkNot(hasZeroRankSource)),
+              or(slice, zeroCostHopWitnesses)));
+      BoolExpr anyChoice = slice.mkOr(hasZeroRankSource, or(slice, zeroCostNextHops));
       slice.add(slice.mkEq(reachable.get(router), anyChoice));
       result.put(router, new PrefixState(reachable.get(router), distance, nextHops));
     }

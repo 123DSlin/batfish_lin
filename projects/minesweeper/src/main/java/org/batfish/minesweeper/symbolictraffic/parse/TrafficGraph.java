@@ -45,6 +45,8 @@ public class TrafficGraph {
    */
   private final int _maxFailures;
 
+  private final String _capacityOperator;
+
   /**
    * In-memory graph already produced by a parser. Callers that load configs or JSON should use the
    * static factories rather than assembling edges by hand, except in tests.
@@ -61,6 +63,19 @@ public class TrafficGraph {
       Collection<TrafficGraphEdge> edges,
       Collection<TrafficFlow> flows,
       int maxFailures) {
+    this(routers, edges, flows, maxFailures, "<");
+  }
+
+  public TrafficGraph(
+      Collection<String> routers,
+      Collection<TrafficGraphEdge> edges,
+      Collection<TrafficFlow> flows,
+      int maxFailures,
+      String capacityOperator) {
+    if (!"<".equals(capacityOperator) && !"<=".equals(capacityOperator)) {
+      throw new IllegalArgumentException("Unsupported capacity operator: " + capacityOperator);
+    }
+    _capacityOperator = capacityOperator;
     if (maxFailures < 0) {
       throw new IllegalArgumentException("maxFailures cannot be negative");
     }
@@ -164,7 +179,9 @@ public class TrafficGraph {
                   readOptionalText(flow, "policy")));
         }
       }
-      return new TrafficGraph(routers, edges, flows, maxFailures);
+      JsonNode property = root.get("property");
+      String operator = property == null ? "<" : property.path("operator").asText("<");
+      return new TrafficGraph(routers, edges, flows, maxFailures, operator);
     } catch (IOException e) {
       throw new IllegalArgumentException("failed to read traffic json: " + path, e);
     }
@@ -254,6 +271,10 @@ public class TrafficGraph {
 
   public List<TrafficGraphEdge> getEdges() {
     return Collections.unmodifiableList(_edges);
+  }
+
+  public String getCapacityOperator() {
+    return _capacityOperator;
   }
 
   public List<TrafficFlow> getFlows() {

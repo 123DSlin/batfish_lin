@@ -70,12 +70,25 @@ public final class RouteMetricDomainTest {
   }
 
   @Test
-  public void testMixedProtocolBestRetainsExistingDomain() {
-    for (Protocol igp : List.of(Protocol.OSPF, Protocol.ISIS_L1, Protocol.ISIS_L2)) {
+  public void testIsisWideMetricExceedsLegacyCap() {
+    for (Protocol isis : List.of(Protocol.ISIS_L1, Protocol.ISIS_L2)) {
       assertThat(
-          checkMetric(Protocol.BEST, List.of(Protocol.BGP, igp), false, 65536),
-          equalTo(Status.UNSATISFIABLE));
+          checkMetric(isis, List.of(isis), false, 16_777_215),
+          equalTo(Status.SATISFIABLE));
+      assertThat(
+          checkMetric(Protocol.BEST, List.of(Protocol.BGP, isis), false, 16_777_215),
+          equalTo(Status.SATISFIABLE));
+      assertThat(
+          checkMetric(Protocol.BEST, List.of(Protocol.CONNECTED, isis), false, 16_777_215),
+          equalTo(Status.SATISFIABLE));
     }
+  }
+
+  @Test
+  public void testMixedOspfBestRetainsExistingDomain() {
+    assertThat(
+        checkMetric(Protocol.BEST, List.of(Protocol.BGP, Protocol.OSPF), false, 65536),
+        equalTo(Status.UNSATISFIABLE));
   }
 
   @Test

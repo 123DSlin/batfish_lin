@@ -30,26 +30,50 @@ import org.batfish.minesweeper.GraphEdge;
 final class SrPolicySmtEncoder {
 
   static final class SliceEncoding {
-    private final Map<String, Map<GraphEdge, List<BoolExpr>>> _forwarding = new LinkedHashMap<>();
-    private final Map<String, List<BoolExpr>> _active = new LinkedHashMap<>();
+    private final Map<String, Map<GraphEdge, List<BoolExpr>>> _headendForwarding =
+        new LinkedHashMap<>();
+    private final Map<String, Map<GraphEdge, List<BoolExpr>>> _transitForwarding =
+        new LinkedHashMap<>();
+    private final Map<String, List<BoolExpr>> _headendActive = new LinkedHashMap<>();
 
-    private void add(String router, GraphEdge edge, BoolExpr selectedForwarding) {
-      _forwarding
+    private void addHeadendForwarding(String router, GraphEdge edge, BoolExpr selectedForwarding) {
+      _headendForwarding
           .computeIfAbsent(router, unused -> new LinkedHashMap<>())
           .computeIfAbsent(edge, unused -> new ArrayList<>())
           .add(selectedForwarding);
     }
 
-    private void addActive(String router, BoolExpr selected) {
-      _active.computeIfAbsent(router, unused -> new ArrayList<>()).add(selected);
+    private void addTransitForwarding(String router, GraphEdge edge, BoolExpr selectedForwarding) {
+      _transitForwarding
+          .computeIfAbsent(router, unused -> new LinkedHashMap<>())
+          .computeIfAbsent(edge, unused -> new ArrayList<>())
+          .add(selectedForwarding);
+    }
+
+    private void addHeadendActive(String router, BoolExpr selected) {
+      _headendActive.computeIfAbsent(router, unused -> new ArrayList<>()).add(selected);
+    }
+
+    BoolExpr headendActive(EncoderSlice slice, String router) {
+      return or(slice, _headendActive.getOrDefault(router, List.of()));
+    }
+
+    BoolExpr headendForwarding(EncoderSlice slice, String router, GraphEdge edge) {
+      return or(
+          slice, _headendForwarding.getOrDefault(router, Map.of()).getOrDefault(edge, List.of()));
+    }
+
+    BoolExpr transitForwarding(EncoderSlice slice, String router, GraphEdge edge) {
+      return or(
+          slice, _transitForwarding.getOrDefault(router, Map.of()).getOrDefault(edge, List.of()));
     }
 
     BoolExpr active(EncoderSlice slice, String router) {
-      return or(slice, _active.getOrDefault(router, List.of()));
+      return headendActive(slice, router);
     }
 
     BoolExpr forwarding(EncoderSlice slice, String router, GraphEdge edge) {
-      return or(slice, _forwarding.getOrDefault(router, Map.of()).getOrDefault(edge, List.of()));
+      return slice.mkOr(headendForwarding(slice, router, edge), transitForwarding(slice, router, edge));
     }
   }
 
@@ -76,12 +100,19 @@ final class SrPolicySmtEncoder {
       for (SegmentRoutingVrfConfig vrf : sr.getVrfs().values()) {
         for (SrPolicy policy : vrf.getPolicies()) {
           for (SrCandidatePath candidate : policy.getCandidates()) {
-            String name = weightVariable(configuration.getHostname(), policy, candidate);
-            ArithExpr variable = ctx.mkIntConst(name);
-            allVariables.put(variable.toString(), variable);
-            solver.add(ctx.mkEq(variable, ctx.mkInt(candidate.getWeight())));
-            solver.add(ctx.mkGe(variable, ctx.mkInt(1)));
-            solver.add(ctx.mkLe(variable, ctx.mkInt(SrCandidatePath.MAX_UNSIGNED_INT)));
+            String weightName = weightVariable(configuration.getHostname(), policy, candidate);
+            ArithExpr weightVar = ctx.mkIntConst(weightName);
+            allVariables.put(weightVar.toString(), weightVar);
+            solver.add(ctx.mkEq(weightVar, ctx.mkInt(candidate.getWeight())));
+            solver.add(ctx.mkGe(weightVar, ctx.mkInt(1)));
+            solver.add(ctx.mkLe(weightVar, ctx.mkInt(SrCandidatePath.MAX_UNSIGNED_INT)));
+
+            String prefName = preferenceVariable(configuration.getHostname(), policy, candidate);
+            ArithExpr prefVar = ctx.mkIntConst(prefName);
+            allVariables.put(prefVar.toString(), prefVar);
+            solver.add(ctx.mkEq(prefVar, ctx.mkInt(candidate.getPreference())));
+            solver.add(ctx.mkGe(prefVar, ctx.mkInt(0)));
+            solver.add(ctx.mkLe(prefVar, ctx.mkInt(SrCandidatePath.MAX_UNSIGNED_INT)));
           }
         }
       }
@@ -146,32 +177,89 @@ final class SrPolicySmtEncoder {
       available.put(candidate, variable);
     }
 
+    String headend = owner.getHostname();
+    Map<SrCandidatePath, BoolExpr> selectedByCandidate = new LinkedHashMap<>();
+    List<ArithExpr> activeWeights = new ArrayList<>();
     for (SrCandidatePath candidate : candidates) {
       List<BoolExpr> higher = new ArrayList<>();
+      ArithExpr candidatePreference = preference(slice, headend, policy, candidate);
       for (SrCandidatePath other : candidates) {
-        if (other.getPreference() > candidate.getPreference()) {
-          higher.add(available.get(other));
+        if (other == candidate) {
+          continue;
         }
+        ArithExpr otherPreference = preference(slice, headend, policy, other);
+        higher.add(
+            slice.mkAnd(available.get(other), slice.mkGt(otherPreference, candidatePreference)));
       }
       BoolExpr selected =
           slice
               .getCtx()
-              .mkBoolConst(candidateStem(owner.getHostname(), policy, candidate) + "_selected");
+              .mkBoolConst(candidateStem(headend, policy, candidate) + "_selected");
       register(slice, selected);
       slice.add(
           slice.mkEq(
               selected, slice.mkAnd(available.get(candidate), slice.mkNot(or(slice, higher)))));
-      forwarding
-          .get(candidate)
-          .forEach(
-              (router, byEdge) -> {
-                result.addActive(router, selected);
-                byEdge.forEach(
-                    (edge, expressions) ->
-                        expressions.forEach(
-                            expression ->
-                                result.add(router, edge, slice.mkAnd(selected, expression))));
-              });
+      selectedByCandidate.put(candidate, selected);
+      ArithExpr candidateWeight = weight(slice, headend, policy, candidate);
+      activeWeights.add(
+          (ArithExpr) slice.getCtx().mkITE(selected, candidateWeight, slice.mkInt(0)));
+
+      Map<String, Map<GraphEdge, List<BoolExpr>>> candidateForwarding = forwarding.get(candidate);
+      if (candidateForwarding.containsKey(headend)) {
+        result.addHeadendActive(headend, selected);
+      }
+      candidateForwarding.forEach(
+          (router, byEdge) ->
+              byEdge.forEach(
+                  (edge, expressions) ->
+                      expressions.forEach(
+                          expression -> {
+                            BoolExpr guarded = slice.mkAnd(selected, expression);
+                            if (router.equals(headend)) {
+                              result.addHeadendForwarding(router, edge, guarded);
+                            } else {
+                              result.addTransitForwarding(router, edge, guarded);
+                            }
+                          })));
+    }
+
+    // Encode weighted multi-path traffic shares c_p = (selected_p * w_p) / Σ_q (selected_q * w_q).
+    ArithExpr totalWeight =
+        slice.getCtx().mkIntConst(policyStem(headend, policy) + "_total_weight");
+    register(slice, totalWeight);
+    ArithExpr weightSum =
+        activeWeights.isEmpty()
+            ? slice.mkInt(0)
+            : activeWeights.size() == 1
+                ? activeWeights.get(0)
+                : slice.getCtx().mkAdd(activeWeights.toArray(new ArithExpr[0]));
+    slice.add(slice.mkEq(totalWeight, weightSum));
+
+    ArithExpr zeroReal = slice.getCtx().mkReal(0);
+    for (SrCandidatePath candidate : candidates) {
+      BoolExpr selected = selectedByCandidate.get(candidate);
+      ArithExpr candidateWeight = weight(slice, headend, policy, candidate);
+      ArithExpr share =
+          slice.getCtx().mkRealConst(candidateStem(headend, policy, candidate) + "_share");
+      register(slice, share);
+      ArithExpr numerator =
+          (ArithExpr)
+              slice
+                  .getCtx()
+                  .mkITE(
+                      selected,
+                      slice.getCtx().mkInt2Real((com.microsoft.z3.IntExpr) candidateWeight),
+                      zeroReal);
+      ArithExpr denominator = slice.getCtx().mkInt2Real((com.microsoft.z3.IntExpr) totalWeight);
+      ArithExpr ratio =
+          (ArithExpr)
+              slice
+                  .getCtx()
+                  .mkITE(
+                      slice.mkEq(totalWeight, slice.mkInt(0)),
+                      zeroReal,
+                      slice.getCtx().mkDiv(numerator, denominator));
+      slice.add(slice.mkEq(share, ratio));
     }
   }
 
@@ -184,6 +272,9 @@ final class SrPolicySmtEncoder {
       SrCandidatePath candidate,
       SrSegmentList list,
       Map<String, Map<GraphEdge, List<BoolExpr>>> forwarding) {
+    if (list.getSegments().isEmpty()) {
+      return slice.mkFalse();
+    }
     String current = ingress;
     List<BoolExpr> requirements = new ArrayList<>();
     int index = 0;
@@ -210,12 +301,16 @@ final class SrPolicySmtEncoder {
           if (key.getPrefix() == null || key.getPrefix().getIpv4() == null) {
             return slice.mkFalse();
           }
+          String targetNode = key.getNode();
+          if (current.equals(targetNode)) {
+            break;
+          }
           Prefix prefix = key.getPrefix().getIpv4();
           BoolExpr routeAvailable = isis.routeAvailable(slice, current, prefix);
           requirements.add(routeAvailable);
-          emitForwarding(
-              slice, segmentStem, isis.nextHopsToPrefix(slice, current, prefix), forwarding);
-          current = key.getNode();
+          emitNodeSegmentForwarding(
+              slice, isis, segmentStem, current, targetNode, prefix, routeAvailable, forwarding);
+          current = targetNode;
           break;
         case BINDING:
         default:
@@ -226,6 +321,66 @@ final class SrPolicySmtEncoder {
       index++;
     }
     return and(slice, requirements);
+  }
+
+  private static void emitNodeSegmentForwarding(
+      EncoderSlice slice,
+      IsisSpfSmtEncoder.SliceEncoding isis,
+      String segmentStem,
+      String startNode,
+      String targetNode,
+      Prefix prefix,
+      BoolExpr routeAvailable,
+      Map<String, Map<GraphEdge, List<BoolExpr>>> result) {
+    List<String> routers = isis.routersForPrefix(prefix);
+    if (!routers.contains(startNode)) {
+      return;
+    }
+    Map<String, BoolExpr> onPath = new LinkedHashMap<>();
+    for (String router : routers) {
+      if (router.equals(startNode)) {
+        onPath.put(router, routeAvailable);
+      } else {
+        BoolExpr var = slice.getCtx().mkBoolConst(segmentStem + "_on_path_" + sanitize(router));
+        register(slice, var);
+        onPath.put(router, var);
+      }
+    }
+    Map<String, List<BoolExpr>> incoming = new LinkedHashMap<>();
+    for (String router : routers) {
+      if (router.equals(targetNode)) {
+        continue;
+      }
+      Map<GraphEdge, BoolExpr> nextHops = isis.nextHopsToPrefix(slice, router, prefix);
+      BoolExpr routerOnPath = onPath.get(router);
+      for (Map.Entry<GraphEdge, BoolExpr> entry : nextHops.entrySet()) {
+        GraphEdge edge = entry.getKey();
+        BoolExpr variable =
+            slice
+                .getCtx()
+                .mkBoolConst(
+                    segmentStem
+                        + "_forward_"
+                        + sanitize(edge.getRouter())
+                        + "_"
+                        + sanitize(edge.getStart().getName()));
+        register(slice, variable);
+        slice.add(slice.mkEq(variable, slice.mkAnd(routerOnPath, entry.getValue())));
+        result
+            .computeIfAbsent(edge.getRouter(), unused -> new LinkedHashMap<>())
+            .computeIfAbsent(edge, unused -> new ArrayList<>())
+            .add(variable);
+        if (edge.getPeer() != null && onPath.containsKey(edge.getPeer())) {
+          incoming.computeIfAbsent(edge.getPeer(), unused -> new ArrayList<>()).add(variable);
+        }
+      }
+    }
+    for (String router : routers) {
+      if (router.equals(startNode)) {
+        continue;
+      }
+      slice.add(slice.mkEq(onPath.get(router), or(slice, incoming.getOrDefault(router, List.of()))));
+    }
   }
 
   private static void emitForwarding(
@@ -267,14 +422,19 @@ final class SrPolicySmtEncoder {
       return null;
     }
     // Adjacency SIDs have local significance. Prefer the binding owned by the router currently
-    // processing the label. A globally unique node/prefix label remains usable from any router.
+    // processing the label. Only globally significant node/prefix bindings are usable remotely.
     List<SrSidBinding> local = new ArrayList<>();
+    List<SrSidBinding> global = new ArrayList<>();
     for (SrSidBinding binding : bindings) {
       if (binding.getKey().getNode().equals(currentNode)) {
         local.add(binding);
       }
+      SrSidBindingKey.Type type = binding.getKey().getType();
+      if (type == SrSidBindingKey.Type.NODE || type == SrSidBindingKey.Type.PREFIX) {
+        global.add(binding);
+      }
     }
-    List<SrSidBinding> candidates = local.isEmpty() ? bindings : local;
+    List<SrSidBinding> candidates = local.isEmpty() ? global : local;
     return candidates.size() == 1 ? new ResolvedSegment(candidates.get(0).getKey()) : null;
   }
 
@@ -329,13 +489,42 @@ final class SrPolicySmtEncoder {
         + "_weight";
   }
 
-  private static String candidateStem(String hostname, SrPolicy policy, SrCandidatePath candidate) {
-    return "SR-POLICY_"
+  static String preferenceVariable(String hostname, SrPolicy policy, SrCandidatePath candidate) {
+    return "Config_"
         + sanitize(hostname)
-        + "_"
+        + "_SrPolicy_"
         + sanitize(policy.getName())
-        + "_"
-        + sanitize(candidate.getName());
+        + "_Path_"
+        + sanitize(candidate.getName())
+        + "_preference";
+  }
+
+  private static ArithExpr weight(
+      EncoderSlice slice, String hostname, SrPolicy policy, SrCandidatePath candidate) {
+    String name = weightVariable(hostname, policy, candidate);
+    Expr value = slice.getAllVariables().get(name);
+    if (value instanceof ArithExpr) {
+      return (ArithExpr) value;
+    }
+    return slice.getCtx().mkInt(candidate.getWeight());
+  }
+
+  private static ArithExpr preference(
+      EncoderSlice slice, String hostname, SrPolicy policy, SrCandidatePath candidate) {
+    String name = preferenceVariable(hostname, policy, candidate);
+    Expr value = slice.getAllVariables().get(name);
+    if (value instanceof ArithExpr) {
+      return (ArithExpr) value;
+    }
+    return slice.getCtx().mkInt(candidate.getPreference());
+  }
+
+  private static String policyStem(String hostname, SrPolicy policy) {
+    return "SR-POLICY_" + sanitize(hostname) + "_" + sanitize(policy.getName());
+  }
+
+  private static String candidateStem(String hostname, SrPolicy policy, SrCandidatePath candidate) {
+    return policyStem(hostname, policy) + "_" + sanitize(candidate.getName());
   }
 
   private static BoolExpr or(EncoderSlice slice, List<BoolExpr> expressions) {
